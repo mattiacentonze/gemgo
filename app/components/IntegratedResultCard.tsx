@@ -41,12 +41,13 @@ export default function IntegratedResultCard({ locale, item, visitDate, saved, o
   const text = copy[locale];
   const caption = localizedExperienceCaption(locale, experience);
   const reasons = localizedExperienceReasons(locale, experience, item.travelMinutes, visitDate);
+  const crowdLevel = item.crowdAssessment?.effectiveLevel ?? experience.crowd;
 
   return (
     <article className="experience-card integrated-result-card">
       <div className="experience-card-media">
         <DestinationPhoto destinationId={experience.id} name={experience.name} region={experience.region} compact />
-        <span className={`crowd-chip crowd-${experience.crowd}`}>{text.crowd[experience.crowd]}</span>
+        <span className={`crowd-chip crowd-${crowdLevel}`}>{text.crowd[crowdLevel]}</span>
       </div>
       <div className="experience-card-body">
         <div className="validation-label"><BadgeCheck size={18} /><span>{text.validation[experience.validation]}</span></div>

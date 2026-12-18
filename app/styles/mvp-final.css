@@ -1307,3 +1307,80 @@
     animation: none;
   }
 }
+
+.condition-card .weather-attribution {
+  display: block;
+  margin-top: 4px;
+  color: var(--slate);
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+
+.condition-card .weather-attribution a {
+  color: var(--forest);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.crowd-audit-card {
+  display: grid;
+  gap: 14px;
+}
+
+.crowd-audit-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.crowd-audit-summary > span {
+  display: grid;
+  gap: 2px;
+  padding: 12px 14px;
+  border: 1px solid rgba(23, 112, 82, 0.16);
+  border-radius: 14px;
+  background: #f4faf6;
+  color: var(--forest);
+}
+
+.crowd-audit-summary small {
+  color: var(--slate);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.crowd-audit-summary strong {
+  font-size: 1rem;
+}
+
+.crowd-factor-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.crowd-factor-list li {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border: 1px solid rgba(23, 112, 82, 0.12);
+  border-radius: 10px;
+  background: #fff;
+  font-size: 0.84rem;
+}
+
+.crowd-factor-list li.is-fallback {
+  opacity: 0.76;
+  background: #faf9f5;
+}
+
+.crowd-provenance-note {
+  margin: 0;
+  color: var(--slate);
+  font-size: 0.78rem;
+  line-height: 1.45;
+}

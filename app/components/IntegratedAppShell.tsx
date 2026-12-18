@@ -92,6 +92,16 @@ import {
   type RankedExperience,
 } from "../product/recommendation-engine";
 import {
+  buildCrowdAssessment,
+  type CrowdAssessment,
+} from "../product/crowd-score";
+import {
+  MET_NORWAY_LICENSE_URL,
+  MET_NORWAY_SOURCE_URL,
+  REGIONAL_WEATHER_REFERENCE_POINTS,
+  type WeatherContext,
+} from "../product/weather";
+import {
   useLiveWeather,
   useRoadTimes,
   useSelectedRoute,
@@ -788,11 +798,169 @@ const gemDropUi = {
 } as const;
 
 const weatherUi = {
-  en: { rain: "rain probability", unavailable: "Live weather unavailable", forecast: "Forecast", current: "Current weather", influence: "conditions influence the deterministic ranking.", fallback: "GemGo uses conservative fallback assumptions.", source: { live: "live", forecast: "forecast", unavailable: "unavailable" } },
-  it: { rain: "probabilità di pioggia", unavailable: "Meteo live non disponibile", forecast: "Previsione", current: "Meteo attuale", influence: "condizioni considerate nell’ordinamento deterministico.", fallback: "GemGo usa ipotesi conservative di riserva.", source: { live: "live", forecast: "previsione", unavailable: "non disponibile" } },
-  de: { rain: "Regenwahrscheinlichkeit", unavailable: "Live-Wetter nicht verfügbar", forecast: "Vorhersage", current: "Aktuelles Wetter", influence: "fließen in die deterministische Rangfolge ein.", fallback: "GemGo verwendet konservative Ersatzannahmen.", source: { live: "live", forecast: "Vorhersage", unavailable: "nicht verfügbar" } },
-  fr: { rain: "probabilité de pluie", unavailable: "Météo en direct indisponible", forecast: "Prévisions", current: "Météo actuelle", influence: "prises en compte dans le classement déterministe.", fallback: "GemGo utilise des hypothèses de repli prudentes.", source: { live: "direct", forecast: "prévisions", unavailable: "indisponible" } },
-  sl: { rain: "verjetnost dežja", unavailable: "Vreme v živo ni na voljo", forecast: "Napoved", current: "Trenutno vreme", influence: "vplivajo na deterministično razvrstitev.", fallback: "GemGo uporablja konservativne nadomestne predpostavke.", source: { live: "v živo", forecast: "napoved", unavailable: "ni na voljo" } },
+  en: {
+    rain: "precip.",
+    wind: "wind",
+    unavailable: "Weather forecast unavailable",
+    beyondHorizon: "Date beyond 9-day forecast horizon",
+    forecast: "Forecast",
+    current: "Current weather",
+    influence: "MET Norway forecast informs the deterministic ranking.",
+    fallback: "GemGo uses conservative fallback assumptions.",
+    attribution: "Data from MET Norway",
+    license: "CC BY 4.0",
+    risk: { none: "Dry", low: "Light precip.", moderate: "Rain/snow likely", high: "Heavy precip." },
+    source: { live: "live", forecast: "forecast", unavailable: "unavailable" },
+  },
+  it: {
+    rain: "precip.",
+    wind: "vento",
+    unavailable: "Previsione meteo non disponibile",
+    beyondHorizon: "Data oltre l’orizzonte di 9 giorni",
+    forecast: "Previsione",
+    current: "Meteo attuale",
+    influence: "La previsione MET Norway entra nell’ordinamento deterministico.",
+    fallback: "GemGo usa ipotesi conservative di riserva.",
+    attribution: "Dati MET Norway",
+    license: "CC BY 4.0",
+    risk: { none: "Asciutto", low: "Precip. deboli", moderate: "Pioggia/neve probabile", high: "Precip. intense" },
+    source: { live: "live", forecast: "previsione", unavailable: "non disponibile" },
+  },
+  de: {
+    rain: "Niederschlag",
+    wind: "Wind",
+    unavailable: "Wettervorhersage nicht verfügbar",
+    beyondHorizon: "Datum jenseits des 9-Tage-Horizonts",
+    forecast: "Vorhersage",
+    current: "Aktuelles Wetter",
+    influence: "Die MET-Norway-Vorhersage fließt in die deterministische Rangfolge ein.",
+    fallback: "GemGo verwendet konservative Ersatzannahmen.",
+    attribution: "Daten von MET Norway",
+    license: "CC BY 4.0",
+    risk: { none: "Trocken", low: "Leichter Niederschlag", moderate: "Regen/Schnee erwartet", high: "Starker Niederschlag" },
+    source: { live: "live", forecast: "Vorhersage", unavailable: "nicht verfügbar" },
+  },
+  fr: {
+    rain: "précip.",
+    wind: "vent",
+    unavailable: "Prévision météo indisponible",
+    beyondHorizon: "Date au-delà de l’horizon de 9 jours",
+    forecast: "Prévisions",
+    current: "Météo actuelle",
+    influence: "Les prévisions MET Norway éclairent le classement déterministe.",
+    fallback: "GemGo utilise des hypothèses de repli prudentes.",
+    attribution: "Données MET Norway",
+    license: "CC BY 4.0",
+    risk: { none: "Sec", low: "Précip. faibles", moderate: "Pluie/neige probable", high: "Fortes précip." },
+    source: { live: "direct", forecast: "prévisions", unavailable: "indisponible" },
+  },
+  sl: {
+    rain: "padavine",
+    wind: "veter",
+    unavailable: "Vremenska napoved ni na voljo",
+    beyondHorizon: "Datum presega 9-dnevni horizont napovedi",
+    forecast: "Napoved",
+    current: "Trenutno vreme",
+    influence: "Napoved MET Norway sodeluje pri determinističnem razvrščanju.",
+    fallback: "GemGo uporablja konservativne nadomestne predpostavke.",
+    attribution: "Podatki MET Norway",
+    license: "CC BY 4.0",
+    risk: { none: "Suho", low: "Rahle padavine", moderate: "Možen dež/sneg", high: "Močne padavine" },
+    source: { live: "v živo", forecast: "napoved", unavailable: "ni na voljo" },
+  },
+} as const;
+
+const crowdAuditUi = {
+  en: {
+    eyebrow: "Deterministic CrowdScore",
+    title: "How this crowd estimate is computed",
+    score: "Estimated score",
+    confidence: "Confidence",
+    confidenceLabels: { low: "Low", medium: "Medium", high: "High" },
+    observedStatus: "Observed POI counter: not connected",
+    mlStatus: "ML prediction: disabled (no attraction ground-truth labels yet)",
+    fallbackNote: "Fallback active for missing inputs; no values are fabricated.",
+    factors: {
+      catalogue_baseline: "Catalogue prior",
+      seasonality: "Seasonality",
+      calendar_holiday: "Regional holiday",
+      day_of_week: "Day of week",
+      time_of_day: "Time of day",
+      weather_context: "Weather context",
+    },
+  },
+  it: {
+    eyebrow: "CrowdScore deterministico",
+    title: "Come viene calcolata questa stima di affollamento",
+    score: "Punteggio stimato",
+    confidence: "Confidenza",
+    confidenceLabels: { low: "Bassa", medium: "Media", high: "Alta" },
+    observedStatus: "Contatore POI osservato: non collegato",
+    mlStatus: "Modello ML: disattivato (nessun dato ground-truth per attrazione)",
+    fallbackNote: "Fallback attivo per i segnali mancanti; nessun dato viene inventato.",
+    factors: {
+      catalogue_baseline: "Base catalogo",
+      seasonality: "Stagionalità",
+      calendar_holiday: "Festività regionale",
+      day_of_week: "Giorno della settimana",
+      time_of_day: "Fascia oraria",
+      weather_context: "Contesto meteo",
+    },
+  },
+  de: {
+    eyebrow: "Deterministischer CrowdScore",
+    title: "Wie diese Andrangsschätzung berechnet wird",
+    score: "Geschätzter Wert",
+    confidence: "Konfidenz",
+    confidenceLabels: { low: "Niedrig", medium: "Mittel", high: "Hoch" },
+    observedStatus: "Gemessener POI-Zähler: nicht verbunden",
+    mlStatus: "ML-Prognose: deaktiviert (keine Ground-Truth-Daten je Ort)",
+    fallbackNote: "Für fehlende Signale greift ein konservativer Fallback; keine erfundenen Werte.",
+    factors: {
+      catalogue_baseline: "Katalogbasis",
+      seasonality: "Saisonalität",
+      calendar_holiday: "Regionaler Feiertag",
+      day_of_week: "Wochentag",
+      time_of_day: "Tageszeit",
+      weather_context: "Wetterkontext",
+    },
+  },
+  fr: {
+    eyebrow: "CrowdScore déterministe",
+    title: "Comment cette estimation d’affluence est calculée",
+    score: "Score estimé",
+    confidence: "Confiance",
+    confidenceLabels: { low: "Faible", medium: "Moyenne", high: "Élevée" },
+    observedStatus: "Compteur POI observé : non connecté",
+    mlStatus: "Prédiction ML : désactivée (aucune vérité terrain par site)",
+    fallbackNote: "Repli conservateur actif pour les signaux manquants ; aucune donnée fabriquée.",
+    factors: {
+      catalogue_baseline: "Base catalogue",
+      seasonality: "Saisonnalité",
+      calendar_holiday: "Jour férié régional",
+      day_of_week: "Jour de la semaine",
+      time_of_day: "Créneau horaire",
+      weather_context: "Contexte météo",
+    },
+  },
+  sl: {
+    eyebrow: "Deterministični CrowdScore",
+    title: "Kako je izračunana ta ocena gneče",
+    score: "Ocenjena vrednost",
+    confidence: "Zanesljivost",
+    confidenceLabels: { low: "Nizka", medium: "Srednja", high: "Visoka" },
+    observedStatus: "Opazovani števec POI: ni povezan",
+    mlStatus: "ML napoved: onemogočena (ni referenčnih podatkov po lokaciji)",
+    fallbackNote: "Za manjkajoče signale velja konservativni nadomestek; podatki niso izmišljeni.",
+    factors: {
+      catalogue_baseline: "Osnova kataloga",
+      seasonality: "Sezonskost",
+      calendar_holiday: "Regionalni praznik",
+      day_of_week: "Dan v tednu",
+      time_of_day: "Del dneva",
+      weather_context: "Vremenski kontekst",
+    },
+  },
 } as const;
 
 const promptExamples: Record<Locale, string> = {
@@ -1212,7 +1380,7 @@ function IntegratedAppShellForIdentity({
   const [showMore, setShowMore] = useState(false);
   const [resultsView, setResultsView] = useState<"list" | "map">("list");
   const [mapFocus, setMapFocus] = useState<MapFocus>({
-    region: null,
+    region: defaultPreferences.region,
     requestId: 0,
   });
   const [tripMode, setTripMode] = useState<TripMode>("active");
@@ -1325,18 +1493,29 @@ function IntegratedAppShellForIdentity({
       isBuildingTrip
         ? {
             ...preferences,
+            region:
+              (activeExperience?.region as SearchPreferences["region"]) ??
+              preferences.region,
             maxTravelMinutes: maxLegMinutes,
             transport: legTransport,
           }
         : preferences,
-    [isBuildingTrip, legTransport, maxLegMinutes, preferences],
+    [activeExperience?.region, isBuildingTrip, legTransport, maxLegMinutes, preferences],
   );
   const activeCuratedScenario = useMemo(
     () => curatedScenarioFor(rankingPreferences),
     [rankingPreferences],
   );
+  const weatherOrigin = useMemo(
+    () =>
+      recommendationOrigin ??
+      REGIONAL_WEATHER_REFERENCE_POINTS[
+        rankingPreferences.region ?? "Valle d’Aosta"
+      ],
+    [rankingPreferences.region, recommendationOrigin],
+  );
   const weather = useLiveWeather(
-    recommendationOrigin,
+    weatherOrigin,
     rankingPreferences.startsAt,
   );
 
@@ -1417,6 +1596,7 @@ function IntegratedAppShellForIdentity({
     return getEligibleExperiences(allExperiences, rankingPreferences, {
       origin: recommendationOrigin,
       routeTimes,
+      weather,
     })
       .filter(
         (experience) =>
@@ -1425,7 +1605,7 @@ function IntegratedAppShellForIdentity({
           overlap(experience.kind, rankingPreferences.kinds),
       )
       .slice(0, 6);
-  }, [activeExperienceIds, ranked, rankingPreferences, recommendationOrigin, routeTimes]);
+  }, [activeExperienceIds, ranked, rankingPreferences, recommendationOrigin, routeTimes, weather]);
 
   const visibleResultExperiences = useMemo(
     () => [
@@ -1447,17 +1627,25 @@ function IntegratedAppShellForIdentity({
 
   const gemDropAlternative = (() => {
     if (!activeExperience || !activeTrip) return null;
+    const anchor = {
+      label: activeExperience.name,
+      lat: activeExperience.latitude,
+      lng: activeExperience.longitude,
+    };
     return (
       allExperiences
         .filter(
           (experience) =>
             experience.id !== activeExperience.id &&
+            experience.region === activeExperience.region &&
+            !activeExperienceIds.includes(experience.id) &&
             overlap(experience.kind, activeExperience.kind),
         )
         .sort((first, second) => {
           const crowd = { low: 0, moderate: 1, high: 2 };
           return (
             crowd[first.crowd] - crowd[second.crowd] ||
+            haversineKm(anchor, first) - haversineKm(anchor, second) ||
             first.durationMinutes - second.durationMinutes
           );
         })[0] ?? null
@@ -1521,6 +1709,16 @@ function IntegratedAppShellForIdentity({
       const path = window.location.pathname.replace(/\/$/, "");
       const params = new URLSearchParams(window.location.search);
       const legacySection = params.get("section");
+      const regionParam = params.get("region")?.toLowerCase();
+      if (regionParam === "aosta" || regionParam === "valle-d-aosta" || regionParam === "vda") {
+        setPreferences((current) => ({ ...current, region: "Valle d’Aosta" }));
+        setMapFocus((current) => ({ region: "Valle d’Aosta", requestId: current.requestId + 1 }));
+      } else if (regionParam === "bavaria" || regionParam === "bayern") {
+        setPreferences((current) => ({ ...current, region: "Bavaria" }));
+        setMapFocus((current) => ({ region: "Bavaria", requestId: current.requestId + 1 }));
+      } else if (regionParam === "all") {
+        setPreferences((current) => ({ ...current, region: null }));
+      }
       const experienceMatch = path.match(/^\/app\/experience\/([^/]+)$/);
 
       if (legacySection === "trip") {
@@ -1825,7 +2023,32 @@ function IntegratedAppShellForIdentity({
   };
 
   const changeRegion = (region: SearchPreferences["region"]) => {
-    setPreferences((current) => ({ ...current, region }));
+    const fallbackRegionOrigin = region
+      ? catalogueExperiences.find(
+          (item) =>
+            item.region === region &&
+            (region === "Valle d’Aosta" ? item.name === "Cogne" : true),
+        ) ?? catalogueExperiences.find((item) => item.region === region)
+      : null;
+
+    if (region) {
+      setMapFocus((current) => ({
+        region,
+        requestId: current.requestId + 1,
+      }));
+      if (originExperience && originExperience.region !== region && fallbackRegionOrigin) {
+        setOriginExperienceId(fallbackRegionOrigin.id);
+      }
+    }
+
+    setPreferences((current) => ({
+      ...current,
+      region,
+      origin:
+        region && originExperience && originExperience.region !== region && fallbackRegionOrigin
+          ? fallbackRegionOrigin.name
+          : current.origin,
+    }));
   };
 
   const detectOrigin = () => {
@@ -2624,7 +2847,9 @@ function IntegratedAppShellForIdentity({
                           value={originExperienceId}
                           onChange={(event) => changeOrigin(event.target.value)}
                         >
-                          {Object.keys(catalogueSummary).map((region) => (
+                          {Object.keys(catalogueSummary)
+                            .filter((region) => !preferences.region || region === preferences.region)
+                            .map((region) => (
                             <optgroup key={region} label={region}>
                               {catalogueExperiences
                                 .filter(
@@ -2839,14 +3064,26 @@ function IntegratedAppShellForIdentity({
                     <div>
                       <strong>
                         {weather.source !== "unavailable"
-                          ? `${weather.temperature?.toFixed(0)}°C · ${weather.precipitationProbability ?? 0}% ${weatherUi[locale].rain}`
-                          : weatherUi[locale].unavailable}
+                          ? `${typeof weather.temperature === "number" ? `${weather.temperature.toFixed(0)}°C` : "—"} · ${weatherUi[locale].risk[weather.precipitationRisk ?? "none"]}${typeof weather.precipitationMm === "number" && weather.precipitationMm > 0 ? ` (${weather.precipitationMm.toFixed(1)} mm/h)` : ""}${typeof weather.windSpeedMs === "number" && weather.windSpeedMs >= 8 ? ` · ${weather.windSpeedMs.toFixed(0)} m/s ${weatherUi[locale].wind}` : ""}`
+                          : weather.fallbackReason === "beyond-forecast-horizon"
+                            ? weatherUi[locale].beyondHorizon
+                            : weatherUi[locale].unavailable}
                       </strong>
                       <span>
                         {weather.source !== "unavailable"
-                          ? `${weather.source === "forecast" ? weatherUi[locale].forecast : weatherUi[locale].current} · ${weatherUi[locale].influence}`
+                          ? `${weather.source === "forecast" ? weatherUi[locale].forecast : weatherUi[locale].current}${weather.locationLabel ? ` (${weather.locationLabel})` : ""} · ${weatherUi[locale].influence}`
                           : weatherUi[locale].fallback}
                       </span>
+                      <small className="weather-attribution">
+                        <a href={weather.attributionUrl ?? MET_NORWAY_SOURCE_URL} target="_blank" rel="noreferrer">
+                          {weatherUi[locale].attribution}
+                        </a>
+                        {" · "}
+                        <a href={weather.licenseUrl ?? MET_NORWAY_LICENSE_URL} target="_blank" rel="noreferrer">
+                          {weatherUi[locale].license}
+                        </a>
+                        {weather.updatedAt ? ` · ${new Date(weather.updatedAt).toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" })}` : ""}
+                      </small>
                     </div>
                     <span className="data-source-chip">{weatherUi[locale].source[weather.source]}</span>
                   </div>
@@ -3143,6 +3380,7 @@ function IntegratedAppShellForIdentity({
               locale={locale}
               experience={selected}
               ranked={ranked.find((item) => item.experience.id === selected.id)}
+              weather={weather}
               origin={origin}
               route={selectedRoute}
               transport={preferences.transport}
@@ -3640,6 +3878,7 @@ function ExperienceDetail({
   locale,
   experience,
   ranked,
+  weather,
   origin,
   route,
   transport,
@@ -3652,6 +3891,7 @@ function ExperienceDetail({
   locale: Locale;
   experience: Experience;
   ranked?: RankedExperience;
+  weather: WeatherContext;
   origin: { label: string; lat: number; lng: number } | null;
   route: Array<[number, number]>;
   transport: TransportMode;
@@ -3667,6 +3907,14 @@ function ExperienceDetail({
   const caption = localizedExperienceCaption(locale, experience);
   const reasons = localizedExperienceReasons(locale, experience, travel, visitDate);
   const practical = localizedPracticalInfo(locale, experience);
+  const crowdAssessment: CrowdAssessment =
+    ranked?.crowdAssessment ??
+    buildCrowdAssessment(experience, {
+      visitDateTime: visitDate,
+      weather,
+    });
+  const crowdText = crowdAuditUi[locale];
+  const effectiveCrowdLevel = crowdAssessment.effectiveLevel;
   return (
     <div className="experience-detail">
       <button type="button" className="back-button" onClick={onBack}>
@@ -3678,8 +3926,8 @@ function ExperienceDetail({
         <div className="detail-hero-copy">
           <div>
             <span>{narrative.validation}</span>
-            <span className={`crowd-chip crowd-${experience.crowd}`}>
-              {narrative.crowd}
+            <span className={`crowd-chip crowd-${effectiveCrowdLevel}`}>
+              {gemDropUi[locale].crowd[effectiveCrowdLevel]}
             </span>
           </div>
           <p>
@@ -3708,7 +3956,7 @@ function ExperienceDetail({
         </span>
         <span>
           <Users size={18} />
-          <strong>{experience.crowdWindow}</strong>
+          <strong>{crowdAssessment.estimated.recommendedWindow}</strong>
           <small>{tr(locale, "best window", "fascia migliore")}</small>
         </span>
         <span>
@@ -3732,6 +3980,41 @@ function ExperienceDetail({
               )}
             </h2>
             <p>{reasons.join(". ") || caption}</p>
+          </section>
+          <section className="content-card crowd-audit-card">
+            <span className="eyebrow">
+              <Users size={14} />
+              {crowdText.eyebrow}
+            </span>
+            <h2>{crowdText.title}</h2>
+            <div className="crowd-audit-summary">
+              <span>
+                <small>{crowdText.score}</small>
+                <strong>{crowdAssessment.estimated.score} / 100</strong>
+              </span>
+              <span>
+                <small>{crowdText.confidence}</small>
+                <strong>{crowdText.confidenceLabels[crowdAssessment.confidence]}</strong>
+              </span>
+            </div>
+            <ul className="crowd-factor-list">
+              {crowdAssessment.estimated.factors.map((factor) => (
+                <li key={factor.key} className={factor.available ? "" : "is-fallback"}>
+                  <span>{crowdText.factors[factor.key]}</span>
+                  <strong>
+                    {factor.key === "catalogue_baseline"
+                      ? `${factor.delta}`
+                      : factor.available
+                        ? `${factor.delta > 0 ? `+${factor.delta}` : factor.delta}`
+                        : "—"}
+                  </strong>
+                </li>
+              ))}
+            </ul>
+            <p className="crowd-provenance-note">
+              {crowdText.observedStatus} · {crowdText.mlStatus}
+              {crowdAssessment.estimated.fallbackUsed ? ` · ${crowdText.fallbackNote}` : ""}
+            </p>
           </section>
           <section className="content-card route-and-attention-card">
             <h2>{tr(locale, "Route and mobility", "Percorso e mobilità")}</h2>

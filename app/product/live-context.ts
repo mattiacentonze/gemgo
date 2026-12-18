@@ -3,7 +3,12 @@
 import { useEffect, useState } from "react";
 import { fetchRoadGeometry, geocodePlace } from "../lib/geo";
 import type { Experience, TransportMode } from "./types";
-import type { OriginPoint, WeatherContext } from "./recommendation-engine";
+import type { OriginPoint } from "./recommendation-engine";
+import {
+  truncateCoordinate,
+  unavailableWeather,
+  type WeatherContext,
+} from "./weather";
 
 const routeMode = (transport: TransportMode) => {
   if (transport === "car") return "driving";
@@ -54,66 +59,60 @@ export const useOriginPoint = (query: string) => {
   return { origin, status };
 };
 
+const clientWeatherCache = new Map<
+  string,
+  { weather: WeatherContext; expiresAtMs: number }
+>();
+
 export const useLiveWeather = (origin: OriginPoint | null, startsAt?: string) => {
-  const [weather, setWeather] = useState<WeatherContext>({ source: "unavailable" });
+  const [weather, setWeather] = useState<WeatherContext>(() =>
+    unavailableWeather("no-origin"),
+  );
 
   useEffect(() => {
     if (!origin) {
-      queueMicrotask(() => setWeather({ source: "unavailable" }));
+      queueMicrotask(() => setWeather(unavailableWeather("no-origin")));
       return;
     }
+    const lat = truncateCoordinate(origin.lat);
+    const lon = truncateCoordinate(origin.lng);
+    const hourKey = startsAt ? startsAt.slice(0, 13) : "now";
+    const cacheKey = `${lat.toFixed(4)}:${lon.toFixed(4)}:${hourKey}:${origin.label}`;
+    const cached = clientWeatherCache.get(cacheKey);
+    if (cached && Date.now() < cached.expiresAtMs) {
+      queueMicrotask(() => setWeather(cached.weather));
+      return;
+    }
+
     const controller = new AbortController();
-    const url = new URL("https://api.open-meteo.com/v1/forecast");
-    url.searchParams.set("latitude", String(origin.lat));
-    url.searchParams.set("longitude", String(origin.lng));
-    url.searchParams.set("current", "temperature_2m,weather_code,precipitation_probability");
-    url.searchParams.set("hourly", "temperature_2m,weather_code,precipitation_probability");
-    url.searchParams.set("forecast_days", "16");
-    url.searchParams.set("timezone", "auto");
-    fetch(url, { signal: controller.signal })
+    const params = new URLSearchParams({
+      lat: lat.toFixed(4),
+      lon: lon.toFixed(4),
+      label: origin.label,
+    });
+    if (startsAt) params.set("startsAt", startsAt);
+
+    fetch(`/api/weather?${params.toString()}`, {
+      headers: { Accept: "application/json" },
+      signal: controller.signal,
+    })
       .then((response) => {
         if (!response.ok) throw new Error("weather-unavailable");
         return response.json();
       })
       .then((payload) => {
-        const weatherPayload = payload as {
-          current?: {
-            temperature_2m?: number;
-            precipitation_probability?: number;
-            weather_code?: number;
-          };
-          hourly?: {
-            time?: string[];
-            temperature_2m?: number[];
-            precipitation_probability?: number[];
-            weather_code?: number[];
-          };
-        };
-        const current = weatherPayload.current;
-        const hourly = weatherPayload.hourly;
-        const requested = startsAt ? Date.parse(startsAt) : Number.NaN;
-        const forecastIndex = Number.isFinite(requested)
-          ? (hourly?.time ?? []).findIndex((time) => Math.abs(Date.parse(time) - requested) <= 30 * 60 * 1000)
-          : -1;
-        if (forecastIndex >= 0 && hourly) {
-          setWeather({
-            temperature: Number(hourly.temperature_2m?.[forecastIndex]),
-            precipitationProbability: Number(hourly.precipitation_probability?.[forecastIndex]),
-            weatherCode: Number(hourly.weather_code?.[forecastIndex]),
-            source: "forecast",
-          });
-          return;
-        }
-        setWeather({
-          temperature: Number(current?.temperature_2m),
-          precipitationProbability: Number(current?.precipitation_probability),
-          weatherCode: Number(current?.weather_code),
-          source: "live",
+        const nextWeather = payload as WeatherContext;
+        const ttlMs =
+          nextWeather.source === "unavailable" ? 2 * 60 * 1000 : 15 * 60 * 1000;
+        clientWeatherCache.set(cacheKey, {
+          weather: nextWeather,
+          expiresAtMs: Date.now() + ttlMs,
         });
+        setWeather(nextWeather);
       })
       .catch((error: unknown) => {
         if ((error as { name?: string })?.name === "AbortError") return;
-        setWeather({ source: "unavailable" });
+        setWeather(unavailableWeather("network-error", origin.label));
       });
     return () => controller.abort();
   }, [origin, startsAt]);

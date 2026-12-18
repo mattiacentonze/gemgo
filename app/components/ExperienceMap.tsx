@@ -251,6 +251,7 @@ export default function ExperienceMap({
     });
     return () => {
       active = false;
+      mapRef.current?.stop();
       mapRef.current?.remove();
       mapRef.current = null;
       markerLayerRef.current = null;
@@ -532,7 +533,9 @@ export default function ExperienceMap({
       const points: Array<[number, number]> = experiences.map((item) => [item.latitude, item.longitude]);
       if (origin) points.push([origin.lat, origin.lng]);
       map.fitBounds(L.latLngBounds(points), { padding: [42, 42], maxZoom: 11, animate: false });
-      window.setTimeout(() => map.invalidateSize({ animate: false }), 0);
+      window.setTimeout(() => {
+        if (!disposed && mapRef.current === map) map.invalidateSize({ animate: false });
+      }, 0);
     };
     fit();
     return () => {
@@ -548,10 +551,10 @@ export default function ExperienceMap({
       const regionExperiences = experiences.filter((item) => item.region === focusRegion);
       if (!map || regionExperiences.length === 0) return;
       const L = (await import("leaflet")).default;
-      if (disposed) return;
+      if (disposed || mapRef.current !== map) return;
       map.fitBounds(
         L.latLngBounds(regionExperiences.map((item) => [item.latitude, item.longitude])),
-        { padding: [56, 56], maxZoom: 9, animate: true },
+        { padding: [56, 56], maxZoom: 9, animate: focusRequestId > 0 },
       );
     };
     focus();
