@@ -1,7 +1,7 @@
 "use client";
 
 import { Layers3, LoaderCircle, Map as MapIcon, Mountain } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { memo, useEffect, useRef, useState } from "react";
 import type {
   CrowdLevel,
   Experience,
@@ -165,7 +165,7 @@ const buildClusters = (
   return clusters;
 };
 
-export default function ExperienceMap({
+function ExperienceMap({
   experiences,
   selectedId,
   origin = null,
@@ -632,3 +632,5 @@ export default function ExperienceMap({
     </div>
   );
 }
+
+export default memo(ExperienceMap);

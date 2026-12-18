@@ -24,6 +24,7 @@ type Props = {
   autoPlay?: boolean;
   autoPlayIntervalMs?: number;
   interactive?: boolean;
+  priority?: boolean;
 };
 
 const localDestinationMedia: Record<string, Media[]> = {
@@ -61,20 +62,66 @@ const localDestinationMedia: Record<string, Media[]> = {
   ],
   "Fénis Castle": [
     {
-      url: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/F%C3%A9nis_Castle.jpg/960px-F%C3%A9nis_Castle.jpg",
+      url: "/assets/fenis-castle-panorama.webp",
+      source: "https://commons.wikimedia.org/wiki/File:Castello_di_Fenis-16.jpg",
+      author: "Rufus46",
+      license: "CC BY-SA 3.0 · resized and converted to WebP",
+      title: "Panoramic view of Fénis Castle in Valle d’Aosta",
+    },
+    {
+      url: "/assets/fenis-castle-main.webp",
       source: "https://commons.wikimedia.org/wiki/File:F%C3%A9nis_Castle.jpg",
       author: "Einaz80",
-      license: "CC BY-SA 4.0 · Wikimedia Commons thumbnail",
-      title: "Fénis Castle in Valle d’Aosta",
+      license: "CC BY-SA 4.0 · resized and converted to WebP",
+      title: "Fénis Castle towers and outer walls in Valle d’Aosta",
+    },
+    {
+      url: "/assets/fenis-castle-winter.webp",
+      source: "https://commons.wikimedia.org/wiki/File:Castle_of_Fenis_winter1.JPG",
+      author: "Wikimedia Commons contributor",
+      license: "Public domain · resized and converted to WebP",
+      title: "Fénis Castle in winter snow, Valle d’Aosta",
     },
   ],
   Châtillon: [
     {
-      url: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Ch%C3%A2tillon_vista_dal_castello_di_Ussel..JPG/960px-Ch%C3%A2tillon_vista_dal_castello_di_Ussel..JPG",
+      url: "/assets/chatillon-gamba-park.webp",
+      source: "https://commons.wikimedia.org/wiki/File:Baron_gamba_chatillon_(7).jpg",
+      author: "Ejov",
+      license: "CC BY-SA 4.0 · resized and converted to WebP",
+      title: "Castello Baron Gamba and park in Châtillon, Valle d’Aosta",
+    },
+    {
+      url: "/assets/chatillon-valley-ussel.webp",
       source: "https://commons.wikimedia.org/wiki/File:Ch%C3%A2tillon_vista_dal_castello_di_Ussel..JPG",
       author: "Patafisik",
-      license: "CC BY-SA 3.0 · Wikimedia Commons thumbnail",
+      license: "CC BY-SA 3.0 · resized and converted to WebP",
       title: "Châtillon and the valley seen from Ussel Castle",
+    },
+    {
+      url: "/assets/chatillon-castello-gamba.webp",
+      source: "https://commons.wikimedia.org/wiki/File:Castello_Baron_Gamba_chatillon_2.jpg",
+      author: "Patafisik",
+      license: "CC BY-SA 3.0 · resized and converted to WebP",
+      title: "Castello Baron Gamba in Châtillon in winter",
+    },
+  ],
+  "Gressoney-Saint-Jean": [
+    {
+      url: "/assets/gressoney-castel-savoia.webp",
+      source: "https://commons.wikimedia.org/wiki/File:02E1680001-MIBAC_Castel_Savoia_a_Gressoney-Saint-Jean.jpg",
+      author: "Mostacchi.angelo",
+      license: "CC BY-SA 4.0 · resized and converted to WebP",
+      title: "Castel Savoia in Gressoney-Saint-Jean, Valle d’Aosta",
+    },
+  ],
+  Torgnon: [
+    {
+      url: "/assets/torgnon-plateau.webp",
+      source: "https://commons.wikimedia.org/wiki/File:Torgnon.JPG",
+      author: "Elena Tartaglione",
+      license: "CC BY-SA 3.0 · resized and converted to WebP",
+      title: "Sunny alpine plateau and villages of Torgnon, Valle d’Aosta",
     },
   ],
   "Falkenstein Ruin Pfronten": [
@@ -166,17 +213,20 @@ export default function DestinationPhoto({
   autoPlay = false,
   autoPlayIntervalMs = 5200,
   interactive = true,
+  priority = false,
 }: Props) {
   const catalogueId = destinationId?.replace(/^catalogue-/, "");
   const mediaAudit = catalogueId
     ? reviewedDestinationMedia[catalogueId]
     : undefined;
   const localGallery = localDestinationMedia[name];
-  const [gallery, setGallery] = useState<Media[]>([]);
+  const [gallery, setGallery] = useState<Media[]>(() => localGallery ?? []);
   const [activeIndex, setActiveIndex] = useState(0);
   const [failed, setFailed] = useState(false);
   const [imageFailed, setImageFailed] = useState(false);
-  const [shouldLoad, setShouldLoad] = useState(false);
+  const [shouldLoad, setShouldLoad] = useState(
+    () => Boolean(priority || localGallery?.length),
+  );
   const visibilityRef = useRef<HTMLElement | null>(null);
   const touchStartRef = useRef<number | null>(null);
   const [locale, setLocale] = useState<Locale>("en");
@@ -191,6 +241,7 @@ export default function DestinationPhoto({
   }, []);
 
   useEffect(() => {
+    if (shouldLoad) return;
     const element = visibilityRef.current;
     if (!element || typeof IntersectionObserver === "undefined") {
       setShouldLoad(true);
@@ -206,7 +257,7 @@ export default function DestinationPhoto({
     );
     observer.observe(element);
     return () => observer.disconnect();
-  }, []);
+  }, [shouldLoad]);
 
   useEffect(() => {
     if (!shouldLoad) return;
@@ -468,8 +519,9 @@ export default function DestinationPhoto({
           className="destination-gallery-image"
           src={activeMedia.url}
           alt={`${name}, ${region} — ${t.photo} ${activeIndex + 1} / ${gallery.length}`}
-          loading={autoPlay ? "eager" : "lazy"}
-          decoding="async"
+          loading={priority || autoPlay ? "eager" : "lazy"}
+          fetchPriority={priority ? "high" : undefined}
+          decoding={priority ? "sync" : "async"}
           onError={handleImageError}
         />
         <span className="destination-photo-label">{name}</span>

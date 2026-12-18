@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -12,13 +13,17 @@ import {
   ShieldCheck,
   Users,
 } from "lucide-react";
-import HeroAlpineMap from "./components/HeroAlpineMap";
 import HeroComparison from "./components/HeroComparison";
 import LandingImpactStrip from "./components/LandingImpactStrip";
 import MarketingHeader from "./components/MarketingHeader";
 import { usePersistentLocale } from "./hooks/usePersistentLocale";
 import { useHashScroll } from "./hooks/useHashScroll";
 import { marketingCopy } from "./i18n/marketing";
+
+const HeroAlpineMap = dynamic(() => import("./components/HeroAlpineMap"), {
+  ssr: false,
+  loading: () => <div className="hero-cartography is-loading" aria-hidden="true" />,
+});
 
 export default function HomePage() {
   useHashScroll();

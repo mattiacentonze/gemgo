@@ -10,7 +10,7 @@ import {
   MapPinned,
   Sparkles,
 } from "lucide-react";
-import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
+import { type FormEvent, useCallback, useEffect, useRef, useState } from "react";
 
 import { regionCodes, type Locale, type RegionCode } from "../domain";
 import { activePublicRegionCodes } from "../product/catalogue";
