@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { access, readFile } from "node:fs/promises";
 import test from "node:test";
 import { parsePrompt } from "../app/lib/prompt-parser.ts";
 import {
@@ -558,4 +558,39 @@ test("CrowdAssessment strictly separates observed counts, subjective questionnai
   assert.equal(withSubjectiveOnly.effectiveLevel, "low");
   assert.equal(withSubjectiveOnly.subjective?.perceivedLevel, "high");
   assert.equal(withSubjectiveOnly.mlPrediction.status, "not_trained");
+});
+
+test("Valle d'Aosta hero WebP assets exist on disk and public UI copy has no stale multi-region leakage", async () => {
+  const requiredAssets = [
+    "public/assets/fenis-castle-panorama.webp",
+    "public/assets/fenis-castle-main.webp",
+    "public/assets/fenis-castle-winter.webp",
+    "public/assets/chatillon-gamba-park.webp",
+    "public/assets/chatillon-valley-ussel.webp",
+    "public/assets/chatillon-castello-gamba.webp",
+    "public/assets/gressoney-castel-savoia.webp",
+    "public/assets/torgnon-plateau.webp",
+  ];
+  for (const asset of requiredAssets) {
+    await access(new URL(`../${asset}`, import.meta.url));
+  }
+
+  const photo = await source("app/components/DestinationPhoto.tsx");
+  assert.match(photo, /\/assets\/fenis-castle-panorama\.webp/);
+  assert.match(photo, /\/assets\/chatillon-gamba-park\.webp/);
+  assert.match(photo, /\/assets\/gressoney-castel-savoia\.webp/);
+  assert.match(photo, /\/assets\/torgnon-plateau\.webp/);
+  assert.doesNotMatch(photo, /thumb\/3\/3c\/F%C3%A9nis_Castle\.jpg/);
+  assert.doesNotMatch(photo, /thumb\/e\/e1\/Ch%C3%A2tillon_vista/);
+
+  const panUiSource = await source("app/i18n/pan-ui.ts");
+  assert.doesNotMatch(panUiSource, /66-place|66 luoghi|66 Einträgen|66 sites|66 lokacij/);
+
+  const catalogsSource = await source("app/i18n/catalogs.ts");
+  assert.doesNotMatch(catalogsSource, /Public MVP · Bavaria/);
+  assert.doesNotMatch(catalogsSource, /public pilot destinations across Bavaria/);
+
+  const heroMap = await source("app/components/HeroAlpineMap.tsx");
+  assert.match(heroMap, /VALLE D’AOSTA/);
+  assert.doesNotMatch(heroMap, /label: "GERMANY"|label: "AUSTRIA"|label: "SLOVENIA"/);
 });

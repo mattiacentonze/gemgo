@@ -73,7 +73,7 @@ test("destination photos are relevant licensed multi-image galleries", () => {
   const photo = read("app/components/DestinationPhoto.tsx");
   const media = read("app/lib/commons-media.ts");
   const css = read("app/styles/photo-polish.css");
-  assert.match(photo, /useState<Media\[]>\(\[\]\)/);
+  assert.match(photo, /useState<Media\[]>\(\(\) => localGallery \?\? \[\]\)/);
   assert.match(photo, /allowedLicense/);
   assert.match(photo, /rejectedTitle/);
   assert.match(photo, /relevanceScore/);

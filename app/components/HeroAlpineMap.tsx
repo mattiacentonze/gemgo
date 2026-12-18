@@ -16,69 +16,67 @@ type StoryPoint = {
 };
 
 const DESKTOP_BOUNDS: [[number, number], [number, number]] = [
-  [44.55, 4.75],
-  [49.15, 16.15],
+  [45.44, 6.72],
+  [46.02, 7.98],
 ];
 
 const MOBILE_BOUNDS: [[number, number], [number, number]] = [
-  [45.15, 6.15],
-  [48.45, 15.2],
+  [45.48, 6.78],
+  [45.98, 7.92],
 ];
 
-// The markers are a demonstrative crowd-redistribution story, not live crowd data.
-// Coordinates correspond to real Alpine places so every overlay remains geographic.
+// The markers are a demonstrative crowd-redistribution story across Valle d’Aosta,
+// not live crowd data. Coordinates correspond to real Valle d’Aosta places so every
+// overlay remains geographic.
 const STORY_POINTS: StoryPoint[] = [
-  { latitude: 45.9237, longitude: 6.8694, tone: "warm" },
-  { latitude: 46.0207, longitude: 7.7491, tone: "warm" },
-  { latitude: 46.5935, longitude: 7.9091, tone: "warm", emphasis: "origin" },
-  { latitude: 47.5576, longitude: 10.7498, tone: "warm" },
-  { latitude: 47.2692, longitude: 11.4041, tone: "warm" },
-  { latitude: 47.5622, longitude: 13.6493, tone: "warm" },
-  { latitude: 46.3683, longitude: 14.1146, tone: "warm" },
-  { latitude: 45.8252, longitude: 7.3259, tone: "cool" },
-  { latitude: 46.4019, longitude: 7.7658, tone: "cool" },
-  { latitude: 46.6357, longitude: 8.5949, tone: "cool" },
-  { latitude: 47.5701, longitude: 10.5521, tone: "cool" },
-  { latitude: 47.6201, longitude: 11.4311, tone: "cool" },
-  { latitude: 47.1236, longitude: 13.7026, tone: "cool" },
-  { latitude: 46.286, longitude: 13.858, tone: "cool", emphasis: "destination" },
-  { latitude: 46.4191, longitude: 14.6932, tone: "cool" },
+  { latitude: 45.7969, longitude: 6.9689, tone: "warm", emphasis: "origin" }, // Courmayeur
+  { latitude: 45.9347, longitude: 7.6311, tone: "warm" }, // Breuil-Cervinia
+  { latitude: 45.6089, longitude: 7.3556, tone: "warm" }, // Cogne
+  { latitude: 45.7372, longitude: 7.3206, tone: "warm" }, // Aosta Roman Centre
+  { latitude: 45.6694, longitude: 7.3114, tone: "warm" }, // Pila
+  { latitude: 45.7361, longitude: 7.4942, tone: "warm" }, // Fénis Castle
+  { latitude: 45.7492, longitude: 7.6197, tone: "cool", emphasis: "destination" }, // Châtillon
+  { latitude: 45.8252, longitude: 7.3259, tone: "cool" }, // Valpelline
+  { latitude: 45.8022, longitude: 7.5706, tone: "cool" }, // Torgnon
+  { latitude: 45.8386, longitude: 7.6186, tone: "cool" }, // Chamois
+  { latitude: 45.7789, longitude: 7.8264, tone: "cool" }, // Gressoney-Saint-Jean
+  { latitude: 45.5697, longitude: 7.1186, tone: "cool" }, // Rhêmes-Notre-Dame
+  { latitude: 45.8736, longitude: 7.4192, tone: "cool" }, // Bionaz
+  { latitude: 45.6228, longitude: 7.6164, tone: "cool" }, // Champorcher
 ];
 
-const COUNTRY_LABELS = [
-  { label: "FRANCE", latitude: 46.28, longitude: 5.75 },
-  { label: "SWITZERLAND", latitude: 47.22, longitude: 8.1 },
-  { label: "GERMANY", latitude: 48.54, longitude: 10.4 },
-  { label: "ITALY", latitude: 45.32, longitude: 10.5 },
-  { label: "AUSTRIA", latitude: 47.84, longitude: 13.22 },
-  { label: "SLOVENIA", latitude: 46.62, longitude: 15.12 },
+const REGION_LABELS = [
+  { label: "VALLE D’AOSTA", latitude: 45.72, longitude: 7.38 },
+  { label: "MONTE BIANCO", latitude: 45.86, longitude: 6.91 },
+  { label: "CERVINO", latitude: 45.96, longitude: 7.66 },
+  { label: "GRAN PARADISO", latitude: 45.54, longitude: 7.27 },
 ] as const;
 
 const copy: Record<Locale, { description: string; demo: string; loading: string }> = {
   en: {
-    description: "Real topographic map of the Alpine arc with a demonstrative route from a crowded place to a quieter alternative.",
+    description: "Real topographic map of Valle d’Aosta with a demonstrative route from a crowded Alpine hotspot to a quieter local alternative.",
     demo: "Illustrative crowd scenario · not live data",
-    loading: "Loading Alpine terrain",
+    loading: "Loading Valle d’Aosta terrain",
   },
   it: {
-    description: "Mappa topografica reale dell'arco alpino con un percorso dimostrativo da un luogo affollato a un'alternativa più tranquilla.",
+    description: "Mappa topografica reale della Valle d’Aosta con un percorso dimostrativo da un luogo affollato a un’alternativa locale più tranquilla.",
     demo: "Scenario di affollamento illustrativo · dati non live",
-    loading: "Caricamento del rilievo alpino",
+    loading: "Caricamento del rilievo della Valle d’Aosta",
   },
   de: {
-    description: "Reale topografische Karte des Alpenbogens mit einer beispielhaften Route von einem überlasteten Ort zu einer ruhigeren Alternative.",
+    description: "Reale topografische Karte des Aostatals mit einer beispielhaften Route von einem stark besuchten Ort zu einer ruhigeren Alternative.",
     demo: "Beispielhaftes Besuchsszenario · keine Live-Daten",
-    loading: "Alpenrelief wird geladen",
+    loading: "Aostatal-Relief wird geladen",
   },
   fr: {
-    description: "Carte topographique réelle de l'arc alpin avec un itinéraire illustratif d'un lieu saturé vers une alternative plus calme.",
-    demo: "Scénario d'affluence illustratif · données non live",
-    loading: "Chargement du relief alpin",
+    description: "Carte topographique réelle de la Vallée d’Aoste avec un itinéraire illustratif d’un lieu saturé vers une alternative locale plus calme.",
+    demo: "Scénario d’affluence illustratif · données non live",
+    loading: "Chargement du relief de la Vallée d’Aoste",
   },
   sl: {
-    description: "Resnični topografski zemljevid alpskega loka s ponazoritveno potjo od obremenjenega kraja do mirnejše alternative.",
+    description: "Resnični topografski zemljevid Doline Aoste s ponazoritveno potjo od obremenjenega kraja do mirnejše lokalne alternative.",
     demo: "Ponazoritveni scenarij obiska · brez podatkov v živo",
-    loading: "Nalaganje alpskega reliefa",
+    loading: "Nalaganje reliefa Doline Aoste",
   },
 };
 
@@ -97,9 +95,9 @@ const quadraticRoute = (
 });
 
 const ROUTE_POINTS = quadraticRoute(
-  [46.5935, 7.9091],
-  [48.05, 10.82],
-  [46.286, 13.858],
+  [45.7969, 6.9689],
+  [45.94, 7.34],
+  [45.7492, 7.6197],
 );
 
 const markerMarkup = (point: StoryPoint) => {
@@ -133,8 +131,8 @@ export default function HeroAlpineMap({ locale }: Props) {
         fadeAnimation: true,
         inertia: false,
         keyboard: false,
-        maxZoom: 8,
-        minZoom: 4,
+        maxZoom: 12,
+        minZoom: 8,
         preferCanvas: false,
         scrollWheelZoom: false,
         tapHold: false,
@@ -166,7 +164,7 @@ export default function HeroAlpineMap({ locale }: Props) {
       tiles.once("load", () => active && setTerrainReady(true));
       tiles.addTo(map);
 
-      COUNTRY_LABELS.forEach(({ label, latitude, longitude }) => {
+      REGION_LABELS.forEach(({ label, latitude, longitude }) => {
         L.marker([latitude, longitude], {
           pane: "heroLabelsPane",
           interactive: false,
@@ -285,6 +283,7 @@ export default function HeroAlpineMap({ locale }: Props) {
       window.cancelAnimationFrame(resizeFrame);
       window.clearTimeout(settleTimer);
       arrowRef.current = null;
+      mapRef.current?.stop();
       mapRef.current?.remove();
       mapRef.current = null;
     };

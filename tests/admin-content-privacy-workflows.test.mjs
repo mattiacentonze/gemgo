@@ -96,7 +96,7 @@ test("the admin UI exposes destination, stay, media and audit operations in five
     "destination_media",
     "content_audit_events",
   ]) {
-    assert.match(component, new RegExp(`from\\(\"${table}\"\\)`));
+    assert.match(component, new RegExp(`from\\("${table}"\\)`));
   }
   assert.match(component, /canPublish = role === "admin" \|\| role === "owner"/);
   assert.match(component, /existing\?\.object_path \?\? null/);
