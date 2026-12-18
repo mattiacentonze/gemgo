@@ -16,12 +16,14 @@ test("the application route uses the integrated product shell", async () => {
   assert.doesNotMatch(route, /export \{ default \} from "\.\.\/page"/);
 });
 
-test("the catalogue combines 50 official places with 16 Bavarian Alpify additions", async () => {
+test("the catalogue combines 145 official places (120 VdA + 25 Bavaria) with 16 Bavarian Alpify additions", async () => {
   const data = JSON.parse(await source("app/data/destinations.json"));
   const alpify = JSON.parse(await source("app/data/alpify-locations.json"));
   const adapter = await source("app/product/catalogue.ts");
-  assert.equal(data.meta.total_entries, 50);
-  assert.equal(data.destinations.length, 50);
+  assert.equal(data.meta.total_entries, 145);
+  assert.equal(data.destinations.length, 145);
+  assert.equal(data.destinations.filter((d) => d.region === "Valle d'Aosta").length, 120);
+  assert.equal(data.destinations.filter((d) => d.region === "Bavaria").length, 25);
   assert.equal(alpify.length, 18);
   assert(alpify.some((location) => location.id === "partnachklamm"));
   assert.match(adapter, /destinationData/);

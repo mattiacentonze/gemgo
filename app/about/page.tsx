@@ -42,7 +42,7 @@ const content = {
       "GemGo turns interests, time, mobility and crowd preference into transparent alternatives. It explains the trade-off, rewards verified lower-impact choices and helps value circulate through more Alpine communities.",
     today: "MVP pilot today",
     todayBody:
-      "Deterministic, explainable ranking across 25 active Valle d’Aosta pilot locations (built on a multi-region EUSALP architecture ready to re-enable additional Alpine regions), with maps, routing, MET Norway weather forecasts and clearly labelled demo rewards.",
+      "Deterministic, explainable ranking across 120 active Valle d’Aosta pilot locations (built on a multi-region EUSALP architecture ready to re-enable additional Alpine regions), with maps, routing, MET Norway weather forecasts and clearly labelled demo rewards.",
     factsRegions: "EUSALP regions",
     factsPilots: "active MVP pilot region · Valle d’Aosta",
     factsMapped: "active Valle d’Aosta pilot locations",
@@ -88,7 +88,7 @@ const content = {
       "GemGo trasforma interessi, tempo, mobilità e preferenze sull’affollamento in alternative trasparenti. Spiega il compromesso, premia scelte verificate a minore impatto e distribuisce valore tra più comunità alpine.",
     today: "Pilota MVP attuale",
     todayBody:
-      "Ranking deterministico e spiegabile su 25 località attive del pilota Valle d’Aosta (su architettura multi-regione EUSALP pronta ad attivare altre regioni alpine), con mappe, routing, previsioni meteo MET Norway e premi demo chiaramente indicati.",
+      "Ranking deterministico e spiegabile su 120 località attive del pilota Valle d’Aosta (su architettura multi-regione EUSALP pronta ad attivare altre regioni alpine), con mappe, routing, previsioni meteo MET Norway e premi demo chiaramente indicati.",
     factsRegions: "regioni EUSALP",
     factsPilots: "regione pilota MVP attiva · Valle d’Aosta",
     factsMapped: "località attive in Valle d’Aosta",
@@ -134,7 +134,7 @@ const content = {
       "GemGo übersetzt Interessen, Zeit, Mobilität und Besucherpräferenz in transparente Alternativen, erklärt Kompromisse und belohnt verifizierte, schonendere Entscheidungen.",
     today: "MVP-Pilot heute",
     todayBody:
-      "Erklärbares deterministisches Ranking für 25 aktive Orte im Aostatal-Piloten (auf einer EUSALP-Mehrfachregions-Architektur für spätere Erweiterungen), mit Karten, Routing, MET-Norway-Wettervorhersagen und klar markierten Demo-Prämien.",
+      "Erklärbares deterministisches Ranking für 120 aktive Orte im Aostatal-Piloten (auf einer EUSALP-Mehrfachregions-Architektur für spätere Erweiterungen), mit Karten, Routing, MET-Norway-Wettervorhersagen und klar markierten Demo-Prämien.",
     factsRegions: "EUSALP-Regionen",
     factsPilots: "aktive MVP-Pilotregion · Aostatal",
     factsMapped: "aktive Orte im Aostatal",
@@ -180,7 +180,7 @@ const content = {
       "GemGo transforme intérêts, temps, mobilité et préférence d’affluence en alternatives transparentes, explique le compromis et récompense les choix vérifiés à moindre impact.",
     today: "Pilote MVP actuel",
     todayBody:
-      "Classement déterministe et explicable de 25 lieux actifs du pilote Vallée d’Aoste (sur une architecture multi-régions EUSALP prête pour l’expansion alpine), avec cartes, itinéraires, prévisions MET Norway et récompenses démo signalées.",
+      "Classement déterministe et explicable de 120 lieux actifs du pilote Vallée d’Aoste (sur une architecture multi-régions EUSALP prête pour l’expansion alpine), avec cartes, itinéraires, prévisions MET Norway et récompenses démo signalées.",
     factsRegions: "régions EUSALP",
     factsPilots: "région pilote MVP active · Vallée d’Aoste",
     factsMapped: "lieux actifs en Vallée d’Aoste",
@@ -226,7 +226,7 @@ const content = {
       "GemGo interese, čas, mobilnost in željo glede gneče spremeni v pregledne alternative, pojasni kompromis in nagradi potrjene izbire z manjšim vplivom.",
     today: "Aktivni pilot MVP",
     todayBody:
-      "Pojasnljivo deterministično razvrščanje 25 aktivnih lokacij pilota Doline Aoste (na večregionalni arhitekturi EUSALP za prihodnjo širitev), z zemljevidi, potmi, vremenskimi napovedmi MET Norway in jasno označenimi demo nagradami.",
+      "Pojasnljivo deterministično razvrščanje 120 aktivnih lokacij pilota Doline Aoste (na večregionalni arhitekturi EUSALP za prihodnjo širitev), z zemljevidi, potmi, vremenskimi napovedmi MET Norway in jasno označenimi demo nagradami.",
     factsRegions: "regij EUSALP",
     factsPilots: "aktivna pilotna regija MVP · Dolina Aoste",
     factsMapped: "aktivnih lokacij v Dolini Aoste",
@@ -318,7 +318,7 @@ export default function AboutPage() {
         </div>
         <div>
           <Mountain />
-          <strong>25</strong>
+          <strong>120</strong>
           <span>{t.factsMapped}</span>
         </div>
       </section>

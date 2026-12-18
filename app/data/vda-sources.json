@@ -1,0 +1,1650 @@
+{
+  "generated": "2026-12-18",
+  "region": "Valle d'Aosta",
+  "totalLocations": 120,
+  "existingPreserved": 25,
+  "newlyAdded": 95,
+  "attractionsAdded": 60,
+  "villagesAdded": 35,
+  "mergedDuplicates": 20,
+  "scoringMethodology": "popularity_score is a deterministic proxy derived from Wikidata sitelink count (0.22–0.90) — NOT live visitor occupancy data. hidden_gem_score = clamp(1.08 - popularity_score, 0.20, 0.95). sustainability_score reflects destination category defaults (nature reserves & car-free villages highest).",
+  "sources": [
+    {
+      "id": "vda_001",
+      "name": "Cogne",
+      "primarySource": "GemGo team-curated pilot dataset (2026-06-07)",
+      "license": "Internal team curation",
+      "wikidataId": null,
+      "wikidataUrl": null,
+      "wikipediaUrl": null,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_002",
+      "name": "Chamois",
+      "primarySource": "GemGo team-curated pilot dataset (2026-06-07)",
+      "license": "Internal team curation",
+      "wikidataId": "Q34924",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q34924",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Chamois,_Aosta_Valley",
+      "mergedSources": [
+        {
+          "source": "Wikidata",
+          "qid": "Q34924",
+          "name": "Chamois",
+          "url": "https://www.wikidata.org/wiki/Q34924",
+          "wikipediaUrl": "https://en.wikipedia.org/wiki/Chamois,_Aosta_Valley",
+          "distanceKm": 0.76,
+          "license": "CC0-1.0"
+        }
+      ]
+    },
+    {
+      "id": "vda_003",
+      "name": "Lago Blu",
+      "primarySource": "GemGo team-curated pilot dataset (2026-06-07)",
+      "license": "Internal team curation",
+      "wikidataId": "Q3661928",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q3661928",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Blue_Lake_(Italy)",
+      "mergedSources": [
+        {
+          "source": "Wikidata",
+          "qid": "Q3661928",
+          "name": "Lac Bleu",
+          "url": "https://www.wikidata.org/wiki/Q3661928",
+          "wikipediaUrl": "https://en.wikipedia.org/wiki/Blue_Lake_(Italy)",
+          "distanceKm": 0.76,
+          "license": "CC0-1.0"
+        }
+      ]
+    },
+    {
+      "id": "vda_004",
+      "name": "Fenis Castle",
+      "primarySource": "GemGo team-curated pilot dataset (2026-06-07)",
+      "license": "Internal team curation",
+      "wikidataId": "Q607126",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q607126",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/F%C3%A9nis_Castle",
+      "mergedSources": [
+        {
+          "source": "Wikidata",
+          "qid": "Q607126",
+          "name": "Fénis Castle",
+          "url": "https://www.wikidata.org/wiki/Q607126",
+          "wikipediaUrl": "https://en.wikipedia.org/wiki/F%C3%A9nis_Castle",
+          "distanceKm": 0.63,
+          "license": "CC0-1.0"
+        }
+      ]
+    },
+    {
+      "id": "vda_005",
+      "name": "Valpelline",
+      "primarySource": "GemGo team-curated pilot dataset (2026-06-07)",
+      "license": "Internal team curation",
+      "wikidataId": "Q35520",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q35520",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Valpelline,_Aosta_Valley",
+      "mergedSources": [
+        {
+          "source": "Wikidata",
+          "qid": "Q35520",
+          "name": "Valpelline",
+          "url": "https://www.wikidata.org/wiki/Q35520",
+          "wikipediaUrl": "https://en.wikipedia.org/wiki/Valpelline,_Aosta_Valley",
+          "distanceKm": 1.07,
+          "license": "CC0-1.0"
+        }
+      ]
+    },
+    {
+      "id": "vda_006",
+      "name": "Bard",
+      "primarySource": "GemGo team-curated pilot dataset (2026-06-07)",
+      "license": "Internal team curation",
+      "wikidataId": "Q34805",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q34805",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Bard,_Aosta_Valley",
+      "mergedSources": [
+        {
+          "source": "Wikidata",
+          "qid": "Q34805",
+          "name": "Bard",
+          "url": "https://www.wikidata.org/wiki/Q34805",
+          "wikipediaUrl": "https://en.wikipedia.org/wiki/Bard,_Aosta_Valley",
+          "distanceKm": 0.99,
+          "license": "CC0-1.0"
+        }
+      ]
+    },
+    {
+      "id": "vda_007",
+      "name": "Rhemes-Notre-Dame",
+      "primarySource": "GemGo team-curated pilot dataset (2026-06-07)",
+      "license": "Internal team curation",
+      "wikidataId": null,
+      "wikidataUrl": null,
+      "wikipediaUrl": null,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_008",
+      "name": "Introd",
+      "primarySource": "GemGo team-curated pilot dataset (2026-06-07)",
+      "license": "Internal team curation",
+      "wikidataId": "Q35093",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q35093",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Introd",
+      "mergedSources": [
+        {
+          "source": "Wikidata",
+          "qid": "Q35093",
+          "name": "Introd",
+          "url": "https://www.wikidata.org/wiki/Q35093",
+          "wikipediaUrl": "https://en.wikipedia.org/wiki/Introd",
+          "distanceKm": 0.44,
+          "license": "CC0-1.0"
+        }
+      ]
+    },
+    {
+      "id": "vda_009",
+      "name": "Ollomont",
+      "primarySource": "GemGo team-curated pilot dataset (2026-06-07)",
+      "license": "Internal team curation",
+      "wikidataId": "Q35248",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q35248",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Ollomont",
+      "mergedSources": [
+        {
+          "source": "Wikidata",
+          "qid": "Q35248",
+          "name": "Ollomont",
+          "url": "https://www.wikidata.org/wiki/Q35248",
+          "wikipediaUrl": "https://en.wikipedia.org/wiki/Ollomont",
+          "distanceKm": 1.8,
+          "license": "CC0-1.0"
+        }
+      ]
+    },
+    {
+      "id": "vda_010",
+      "name": "Torgnon",
+      "primarySource": "GemGo team-curated pilot dataset (2026-06-07)",
+      "license": "Internal team curation",
+      "wikidataId": "Q35504",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q35504",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Torgnon",
+      "mergedSources": [
+        {
+          "source": "Wikidata",
+          "qid": "Q35504",
+          "name": "Torgnon",
+          "url": "https://www.wikidata.org/wiki/Q35504",
+          "wikipediaUrl": "https://en.wikipedia.org/wiki/Torgnon",
+          "distanceKm": 1.52,
+          "license": "CC0-1.0"
+        }
+      ]
+    },
+    {
+      "id": "vda_011",
+      "name": "Gressoney-Saint-Jean",
+      "primarySource": "GemGo team-curated pilot dataset (2026-06-07)",
+      "license": "Internal team curation",
+      "wikidataId": "Q35082",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q35082",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Gressoney-Saint-Jean",
+      "mergedSources": [
+        {
+          "source": "Wikidata",
+          "qid": "Q35082",
+          "name": "Gressoney-Saint-Jean",
+          "url": "https://www.wikidata.org/wiki/Q35082",
+          "wikipediaUrl": "https://en.wikipedia.org/wiki/Gressoney-Saint-Jean",
+          "distanceKm": 0.96,
+          "license": "CC0-1.0"
+        }
+      ]
+    },
+    {
+      "id": "vda_012",
+      "name": "Arvier",
+      "primarySource": "GemGo team-curated pilot dataset (2026-06-07)",
+      "license": "Internal team curation",
+      "wikidataId": "Q34759",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q34759",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Arvier",
+      "mergedSources": [
+        {
+          "source": "Wikidata",
+          "qid": "Q34759",
+          "name": "Arvier",
+          "url": "https://www.wikidata.org/wiki/Q34759",
+          "wikipediaUrl": "https://en.wikipedia.org/wiki/Arvier",
+          "distanceKm": 1.95,
+          "license": "CC0-1.0"
+        }
+      ]
+    },
+    {
+      "id": "vda_013",
+      "name": "Pont d'Aël",
+      "primarySource": "GemGo team-curated pilot dataset (2026-06-07)",
+      "license": "Internal team curation",
+      "wikidataId": null,
+      "wikidataUrl": null,
+      "wikipediaUrl": null,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_014",
+      "name": "Fontainemore",
+      "primarySource": "GemGo team-curated pilot dataset (2026-06-07)",
+      "license": "Internal team curation",
+      "wikidataId": "Q35049",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q35049",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Fontainemore",
+      "mergedSources": [
+        {
+          "source": "Wikidata",
+          "qid": "Q35049",
+          "name": "Fontainemore",
+          "url": "https://www.wikidata.org/wiki/Q35049",
+          "wikipediaUrl": "https://en.wikipedia.org/wiki/Fontainemore",
+          "distanceKm": 2.56,
+          "license": "CC0-1.0"
+        }
+      ]
+    },
+    {
+      "id": "vda_015",
+      "name": "Aymavilles",
+      "primarySource": "GemGo team-curated pilot dataset (2026-06-07)",
+      "license": "Internal team curation",
+      "wikidataId": "Q34791",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q34791",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Aymavilles",
+      "mergedSources": [
+        {
+          "source": "Wikidata",
+          "qid": "Q34791",
+          "name": "Aymavilles",
+          "url": "https://www.wikidata.org/wiki/Q34791",
+          "wikipediaUrl": "https://en.wikipedia.org/wiki/Aymavilles",
+          "distanceKm": 2.29,
+          "license": "CC0-1.0"
+        }
+      ]
+    },
+    {
+      "id": "vda_016",
+      "name": "Brusson",
+      "primarySource": "GemGo team-curated pilot dataset (2026-06-07)",
+      "license": "Internal team curation",
+      "wikidataId": "Q34871",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q34871",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Brusson,_Aosta_Valley",
+      "mergedSources": [
+        {
+          "source": "Wikidata",
+          "qid": "Q34871",
+          "name": "Brusson",
+          "url": "https://www.wikidata.org/wiki/Q34871",
+          "wikipediaUrl": "https://en.wikipedia.org/wiki/Brusson,_Aosta_Valley",
+          "distanceKm": 1.07,
+          "license": "CC0-1.0"
+        }
+      ]
+    },
+    {
+      "id": "vda_017",
+      "name": "Verrès",
+      "primarySource": "GemGo team-curated pilot dataset (2026-06-07)",
+      "license": "Internal team curation",
+      "wikidataId": "Q35550",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q35550",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Verr%C3%A8s",
+      "mergedSources": [
+        {
+          "source": "Wikidata",
+          "qid": "Q35550",
+          "name": "Verrès",
+          "url": "https://www.wikidata.org/wiki/Q35550",
+          "wikipediaUrl": "https://en.wikipedia.org/wiki/Verr%C3%A8s",
+          "distanceKm": 0.36,
+          "license": "CC0-1.0"
+        }
+      ]
+    },
+    {
+      "id": "vda_018",
+      "name": "La Salle",
+      "primarySource": "GemGo team-curated pilot dataset (2026-06-07)",
+      "license": "Internal team curation",
+      "wikidataId": "Q35184",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q35184",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/La_Salle,_Aosta_Valley",
+      "mergedSources": [
+        {
+          "source": "Wikidata",
+          "qid": "Q35184",
+          "name": "La Salle",
+          "url": "https://www.wikidata.org/wiki/Q35184",
+          "wikipediaUrl": "https://en.wikipedia.org/wiki/La_Salle,_Aosta_Valley",
+          "distanceKm": 5.25,
+          "license": "CC0-1.0"
+        }
+      ]
+    },
+    {
+      "id": "vda_019",
+      "name": "Lillianes",
+      "primarySource": "GemGo team-curated pilot dataset (2026-06-07)",
+      "license": "Internal team curation",
+      "wikidataId": "Q35192",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q35192",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Lillianes",
+      "mergedSources": [
+        {
+          "source": "Wikidata",
+          "qid": "Q35192",
+          "name": "Lillianes",
+          "url": "https://www.wikidata.org/wiki/Q35192",
+          "wikipediaUrl": "https://en.wikipedia.org/wiki/Lillianes",
+          "distanceKm": 2.21,
+          "license": "CC0-1.0"
+        }
+      ]
+    },
+    {
+      "id": "vda_020",
+      "name": "Chambave",
+      "primarySource": "GemGo team-curated pilot dataset (2026-06-07)",
+      "license": "Internal team curation",
+      "wikidataId": "Q34908",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q34908",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Chambave",
+      "mergedSources": [
+        {
+          "source": "Wikidata",
+          "qid": "Q34908",
+          "name": "Chambave",
+          "url": "https://www.wikidata.org/wiki/Q34908",
+          "wikipediaUrl": "https://en.wikipedia.org/wiki/Chambave",
+          "distanceKm": 2.98,
+          "license": "CC0-1.0"
+        }
+      ]
+    },
+    {
+      "id": "vda_021",
+      "name": "Perloz",
+      "primarySource": "GemGo team-curated pilot dataset (2026-06-07)",
+      "license": "Internal team curation",
+      "wikidataId": "Q35264",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q35264",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Perloz",
+      "mergedSources": [
+        {
+          "source": "Wikidata",
+          "qid": "Q35264",
+          "name": "Perloz",
+          "url": "https://www.wikidata.org/wiki/Q35264",
+          "wikipediaUrl": "https://en.wikipedia.org/wiki/Perloz",
+          "distanceKm": 6.28,
+          "license": "CC0-1.0"
+        }
+      ]
+    },
+    {
+      "id": "vda_022",
+      "name": "Saint-Martin-de-Corléans",
+      "primarySource": "GemGo team-curated pilot dataset (2026-06-07)",
+      "license": "Internal team curation",
+      "wikidataId": null,
+      "wikidataUrl": null,
+      "wikipediaUrl": null,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_023",
+      "name": "Colle del Piccolo San Bernardo",
+      "primarySource": "GemGo team-curated pilot dataset (2026-06-07)",
+      "license": "Internal team curation",
+      "wikidataId": "Q1345705",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q1345705",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Little_St_Bernard_Pass",
+      "mergedSources": [
+        {
+          "source": "Wikidata",
+          "qid": "Q1345705",
+          "name": "Little St Bernard Pass",
+          "url": "https://www.wikidata.org/wiki/Q1345705",
+          "wikipediaUrl": "https://en.wikipedia.org/wiki/Little_St_Bernard_Pass",
+          "distanceKm": 0.03,
+          "license": "CC0-1.0"
+        }
+      ]
+    },
+    {
+      "id": "vda_024",
+      "name": "Châtillon",
+      "primarySource": "GemGo team-curated pilot dataset (2026-06-07)",
+      "license": "Internal team curation",
+      "wikidataId": "Q34966",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q34966",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Ch%C3%A2tillon,_Aosta_Valley",
+      "mergedSources": [
+        {
+          "source": "Wikidata",
+          "qid": "Q34966",
+          "name": "Châtillon",
+          "url": "https://www.wikidata.org/wiki/Q34966",
+          "wikipediaUrl": "https://en.wikipedia.org/wiki/Ch%C3%A2tillon,_Aosta_Valley",
+          "distanceKm": 0.53,
+          "license": "CC0-1.0"
+        }
+      ]
+    },
+    {
+      "id": "vda_025",
+      "name": "Sanctuary of Machaby",
+      "primarySource": "GemGo team-curated pilot dataset (2026-06-07)",
+      "license": "Internal team curation",
+      "wikidataId": null,
+      "wikidataUrl": null,
+      "wikipediaUrl": null,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_026",
+      "name": "Great St Bernard Pass",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q623424",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q623424",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Great_St_Bernard_Pass",
+      "sitelinks": 45,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_027",
+      "name": "Gran Paradiso National Park",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q847690",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q847690",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Gran_Paradiso_National_Park",
+      "sitelinks": 41,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_028",
+      "name": "Fort Bard",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q2255867",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q2255867",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Fort_Bard",
+      "sitelinks": 15,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_029",
+      "name": "Verrès Castle",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q937190",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q937190",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Verr%C3%A8s_Castle",
+      "sitelinks": 13,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_030",
+      "name": "Aosta Cathedral",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q978797",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q978797",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Aosta_Cathedral",
+      "sitelinks": 12,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_031",
+      "name": "Saint-Pierre Castle",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q2970574",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q2970574",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Saint-Pierre_Castle",
+      "sitelinks": 9,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_032",
+      "name": "Savoy Castle",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q112485",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q112485",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Savoy_Castle,_Gressoney-Saint-Jean",
+      "sitelinks": 9,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_033",
+      "name": "Nivolet Pass",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q1061556",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q1061556",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Nivolet_Pass",
+      "sitelinks": 8,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_034",
+      "name": "Issogne Castle",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q1147746",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q1147746",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Issogne_Castle",
+      "sitelinks": 8,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_035",
+      "name": "Ussel Castle",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q2968346",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q2968346",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Ussel_Castle",
+      "sitelinks": 8,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_036",
+      "name": "Castello di Introd",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q3662635",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q3662635",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Introd_Castle",
+      "sitelinks": 8,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_037",
+      "name": "Aymavilles Castle",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q2968191",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q2968191",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Aymavilles_Castle",
+      "sitelinks": 7,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_038",
+      "name": "Cly Castle",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q2969002",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q2969002",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Cly_Castle",
+      "sitelinks": 7,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_039",
+      "name": "Sarre Royal Castle",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q3662883",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q3662883",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Sarre_Castle",
+      "sitelinks": 7,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_040",
+      "name": "Great St Bernard Lake",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q5600028",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q5600028",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Great_St_Bernard_Lake",
+      "sitelinks": 7,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_041",
+      "name": "Sarriod de la Tour Castle",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q2967998",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q2967998",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Sarriod_de_la_Tour_Castle",
+      "sitelinks": 6,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_042",
+      "name": "Châtel-Argent",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q2971958",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q2971958",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Ch%C3%A2tel-Argent",
+      "sitelinks": 6,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_043",
+      "name": "Colle Del Lys",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q2982291",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q2982291",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Lysjoch",
+      "sitelinks": 6,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_044",
+      "name": "Châtelard Castle",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q691192",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q691192",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Ch%C3%A2telard_Castle,_Aosta_Valley",
+      "sitelinks": 6,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_045",
+      "name": "MegaMuseo",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q1651532",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q1651532",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Saint-Martin-de-Corl%C3%A9ans_Megalithic_Area",
+      "sitelinks": 5,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_046",
+      "name": "Col de Joux",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q2583852",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q2583852",
+      "wikipediaUrl": "https://it.wikipedia.org/wiki/Col_de_Joux",
+      "sitelinks": 5,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_047",
+      "name": "Arnad Lower Castle",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q3662978",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q3662978",
+      "wikipediaUrl": "https://it.wikipedia.org/wiki/Castello_inferiore_di_Arnad",
+      "sitelinks": 5,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_048",
+      "name": "Graines Castle",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q786152",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q786152",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Graines_Castle",
+      "sitelinks": 5,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_049",
+      "name": "Cromlech of Little St Bernard Pass",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q3003706",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q3003706",
+      "wikipediaUrl": "https://it.wikipedia.org/wiki/Cromlech_del_Piccolo_San_Bernardo",
+      "sitelinks": 5,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_050",
+      "name": "Verney Lake",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q3661939",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q3661939",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Verney_Lake",
+      "sitelinks": 5,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_051",
+      "name": "Lillaz waterfalls",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q36989690",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q36989690",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Lillaz_Falls",
+      "sitelinks": 5,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_052",
+      "name": "Isollaz Waterfall",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q68663076",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q68663076",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Isollaz_Falls",
+      "sitelinks": 5,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_053",
+      "name": "Lake Pellaud",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q20537809",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q20537809",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Lake_Pellaud",
+      "sitelinks": 5,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_054",
+      "name": "Lake Place-Moulin",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q2097847",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q2097847",
+      "wikipediaUrl": "https://it.wikipedia.org/wiki/Lago_di_Place-Moulin",
+      "sitelinks": 4,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_055",
+      "name": "Jocteau Castle",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q2503017",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q2503017",
+      "wikipediaUrl": "https://it.wikipedia.org/wiki/Castello_Jocteau",
+      "sitelinks": 4,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_056",
+      "name": "Colle San Carlo",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q2691729",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q2691729",
+      "wikipediaUrl": "https://it.wikipedia.org/wiki/Colle_San_Carlo",
+      "sitelinks": 4,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_057",
+      "name": "Avise Castle",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q2968186",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q2968186",
+      "wikipediaUrl": "https://it.wikipedia.org/wiki/Castello_di_Avise",
+      "sitelinks": 4,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_058",
+      "name": "Bramafam Tower",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q2968654",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q2968654",
+      "wikipediaUrl": "https://it.wikipedia.org/wiki/Castello_di_Bramafam",
+      "sitelinks": 4,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_059",
+      "name": "La Mothe Castle",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q3662644",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q3662644",
+      "wikipediaUrl": "https://it.wikipedia.org/wiki/Castello_di_La_Mothe",
+      "sitelinks": 4,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_060",
+      "name": "Nus Castle",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q3662767",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q3662767",
+      "wikipediaUrl": "https://it.wikipedia.org/wiki/Castello_di_Nus",
+      "sitelinks": 4,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_061",
+      "name": "Maison de Mosse",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q12912417",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q12912417",
+      "wikipediaUrl": "https://it.wikipedia.org/wiki/Maison_de_Mosse",
+      "sitelinks": 4,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_062",
+      "name": "Fenêtre de Champorcher",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q3068431",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q3068431",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Fen%C3%AAtre_de_Champorcher",
+      "sitelinks": 4,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_063",
+      "name": "Cignana Lake",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q3215568",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q3215568",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Lake_Cignana",
+      "sitelinks": 4,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_064",
+      "name": "Roman Theatre of Aosta",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q3527911",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q3527911",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Roman_Theatre,_Aosta",
+      "sitelinks": 4,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_065",
+      "name": "Duke of the Abruzzi Alpine Museum",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q55354262",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q55354262",
+      "wikipediaUrl": "https://it.wikipedia.org/wiki/Museo_alpino_Duca_degli_Abruzzi",
+      "sitelinks": 4,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_066",
+      "name": "Gabiet lake",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q3825697",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q3825697",
+      "wikipediaUrl": "https://it.wikipedia.org/wiki/Lago_Gabiet",
+      "sitelinks": 3,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_067",
+      "name": "Loz lake",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q3825971",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q3825971",
+      "wikipediaUrl": "https://it.wikipedia.org/wiki/Lago_di_Loz",
+      "sitelinks": 3,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_068",
+      "name": "Roman Villa Consolata",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q4012803",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q4012803",
+      "wikipediaUrl": "https://it.wikipedia.org/wiki/Villa_romana_della_Consolata",
+      "sitelinks": 3,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_069",
+      "name": "Parc animalier d'Introd",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q14271436",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q14271436",
+      "wikipediaUrl": "https://it.wikipedia.org/wiki/Parc_animalier_d%27Introd",
+      "sitelinks": 3,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_070",
+      "name": "Cryptoporticus",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q3005966",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q3005966",
+      "wikipediaUrl": "https://it.wikipedia.org/wiki/Criptoportico_forense",
+      "sitelinks": 3,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_071",
+      "name": "Museo Archeologico Regionale",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q3329493",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q3329493",
+      "wikipediaUrl": "https://it.wikipedia.org/wiki/Museo_archeologico_regionale_della_Valle_d%27Aosta",
+      "sitelinks": 3,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_072",
+      "name": "Museo dell'Artigianato Valdostano di tradizione",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q3329813",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q3329813",
+      "wikipediaUrl": "https://it.wikipedia.org/wiki/Museo_dell%27artigianato_valdostano_di_tradizione",
+      "sitelinks": 3,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_073",
+      "name": "Passo Zube",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q33169029",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q33169029",
+      "wikipediaUrl": "https://it.wikipedia.org/wiki/Passo_Zube",
+      "sitelinks": 3,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_074",
+      "name": "Riserva naturale Lago di Lolair",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q47463201",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q47463201",
+      "wikipediaUrl": "https://it.wikipedia.org/wiki/Riserva_naturale_Lolair",
+      "sitelinks": 3,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_075",
+      "name": "Museo della vite e del vino",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q55354264",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q55354264",
+      "wikipediaUrl": "https://it.wikipedia.org/wiki/Museo_della_vite_e_del_vino_(Donnas)",
+      "sitelinks": 3,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_076",
+      "name": "Barma Lake",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q85628542",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q85628542",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Barma_Lake",
+      "sitelinks": 3,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_077",
+      "name": "Riserva naturale Côte de Gargantua",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q107306641",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q107306641",
+      "wikipediaUrl": "https://it.wikipedia.org/wiki/Riserva_naturale_C%C3%B4te_de_Gargantua",
+      "sitelinks": 3,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_078",
+      "name": "Gover lake",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q122148985",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q122148985",
+      "wikipediaUrl": "https://it.wikipedia.org/wiki/Lago_Gover",
+      "sitelinks": 3,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_079",
+      "name": "Colle di Bardoney",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q123171302",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q123171302",
+      "wikipediaUrl": "https://it.wikipedia.org/wiki/Colle_di_Bardoney",
+      "sitelinks": 3,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_080",
+      "name": "Lago Charey",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q127405822",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q127405822",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Lake_Charey",
+      "sitelinks": 3,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_081",
+      "name": "Chécrouit Lake",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q137203747",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q137203747",
+      "wikipediaUrl": "https://it.wikipedia.org/wiki/Lago_Ch%C3%A9crouit",
+      "sitelinks": 3,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_082",
+      "name": "Colle Bettaforca",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q2982253",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q2982253",
+      "wikipediaUrl": "https://it.wikipedia.org/wiki/Colle_Bettaforca",
+      "sitelinks": 2,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_083",
+      "name": "Colle Carrel",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q3682728",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q3682728",
+      "wikipediaUrl": "https://it.wikipedia.org/wiki/Colle_Carrel",
+      "sitelinks": 2,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_084",
+      "name": "Archéoparc",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q3760818",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q3760818",
+      "wikipediaUrl": "https://it.wikipedia.org/wiki/Geosito_archeologico_di_Bard",
+      "sitelinks": 2,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_085",
+      "name": "Lago Blu (Ayas)",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q111918357",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q111918357",
+      "wikipediaUrl": "https://it.wikipedia.org/wiki/Lago_Blu_(Ayas)",
+      "sitelinks": 2,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_086",
+      "name": "Aosta",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q3367",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q3367",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Aosta",
+      "sitelinks": 109,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_087",
+      "name": "Courmayeur",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q34993",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q34993",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Courmayeur",
+      "sitelinks": 78,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_088",
+      "name": "La Thuile",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q35188",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q35188",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/La_Thuile,_Aosta_Valley",
+      "sitelinks": 59,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_089",
+      "name": "Antey-Saint-André",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q34748",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q34748",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Antey-Saint-Andr%C3%A9",
+      "sitelinks": 59,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_090",
+      "name": "Fénis",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q35039",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q35039",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/F%C3%A9nis",
+      "sitelinks": 58,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_091",
+      "name": "Étroubles",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q35036",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q35036",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/%C3%89troubles",
+      "sitelinks": 57,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_092",
+      "name": "Saint-Pierre",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q35418",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q35418",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Saint-Pierre,_Aosta_Valley",
+      "sitelinks": 57,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_093",
+      "name": "Pontboset",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q35283",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q35283",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Pontboset",
+      "sitelinks": 57,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_094",
+      "name": "Avise",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q34758",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q34758",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Avise",
+      "sitelinks": 56,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_095",
+      "name": "Nus",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q35231",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q35231",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Nus,_Aosta_Valley",
+      "sitelinks": 56,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_096",
+      "name": "Saint-Oyen",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q35411",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q35411",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Saint-Oyen,_Aosta_Valley",
+      "sitelinks": 56,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_097",
+      "name": "Arnad",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q34760",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q34760",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Arnad",
+      "sitelinks": 56,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_098",
+      "name": "Hône",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q35090",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q35090",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/H%C3%B4ne",
+      "sitelinks": 55,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_099",
+      "name": "Gressan",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q35070",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q35070",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Gressan",
+      "sitelinks": 55,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_100",
+      "name": "Gressoney-La-Trinité",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q35077",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q35077",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Gressoney-La-Trinit%C3%A9",
+      "sitelinks": 55,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_101",
+      "name": "Champorcher",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q34947",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q34947",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Champorcher",
+      "sitelinks": 55,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_102",
+      "name": "Saint-Vincent",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q35436",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q35436",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Saint-Vincent,_Aosta_Valley",
+      "sitelinks": 55,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_103",
+      "name": "Donnas",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q34998",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q34998",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Donnas",
+      "sitelinks": 55,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_104",
+      "name": "Doues",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q35002",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q35002",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Doues",
+      "sitelinks": 55,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_105",
+      "name": "Pollein",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q35275",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q35275",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Pollein",
+      "sitelinks": 55,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_106",
+      "name": "Gignod",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q35060",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q35060",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Gignod",
+      "sitelinks": 54,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_107",
+      "name": "Charvensod",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q34962",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q34962",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Charvensod",
+      "sitelinks": 54,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_108",
+      "name": "Issime",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q35097",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q35097",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Issime",
+      "sitelinks": 54,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_109",
+      "name": "Jovençan",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q35116",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q35116",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Joven%C3%A7an",
+      "sitelinks": 54,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_110",
+      "name": "Morgex",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q35226",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q35226",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Morgex",
+      "sitelinks": 54,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_111",
+      "name": "Saint-Nicolas",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q35404",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q35404",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Saint-Nicolas,_Aosta_Valley",
+      "sitelinks": 54,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_112",
+      "name": "Émarèse",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q35033",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q35033",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/%C3%89mar%C3%A8se",
+      "sitelinks": 54,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_113",
+      "name": "Oyace",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q35252",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q35252",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Oyace",
+      "sitelinks": 54,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_114",
+      "name": "Pont-Saint-Martin",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q35279",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q35279",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Pont-Saint-Martin,_Aosta_Valley",
+      "sitelinks": 54,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_115",
+      "name": "Pré-Saint-Didier",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q35295",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q35295",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Pr%C3%A9-Saint-Didier",
+      "sitelinks": 54,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_116",
+      "name": "Saint-Denis",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q35352",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q35352",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Saint-Denis,_Aosta_Valley",
+      "sitelinks": 54,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_117",
+      "name": "Montjovet",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q35220",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q35220",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Montjovet",
+      "sitelinks": 53,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_118",
+      "name": "Champdepraz",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q34927",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q34927",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Champdepraz",
+      "sitelinks": 53,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_119",
+      "name": "Issogne",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q35113",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q35113",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Issogne",
+      "sitelinks": 53,
+      "mergedSources": []
+    },
+    {
+      "id": "vda_120",
+      "name": "Pontey",
+      "primarySource": "Wikidata SPARQL (CC0-1.0)",
+      "license": "CC0-1.0",
+      "wikidataId": "Q35293",
+      "wikidataUrl": "https://www.wikidata.org/wiki/Q35293",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Pontey",
+      "sitelinks": 53,
+      "mergedSources": []
+    }
+  ],
+  "mergeLog": [
+    {
+      "targetId": "vda_004",
+      "targetName": "Fenis Castle",
+      "mergedName": "Fénis Castle",
+      "qid": "Q607126",
+      "distanceKm": 0.63
+    },
+    {
+      "targetId": "vda_016",
+      "targetName": "Brusson",
+      "mergedName": "Brusson",
+      "qid": "Q34871",
+      "distanceKm": 1.07
+    },
+    {
+      "targetId": "vda_006",
+      "targetName": "Bard",
+      "mergedName": "Bard",
+      "qid": "Q34805",
+      "distanceKm": 0.99
+    },
+    {
+      "targetId": "vda_011",
+      "targetName": "Gressoney-Saint-Jean",
+      "mergedName": "Gressoney-Saint-Jean",
+      "qid": "Q35082",
+      "distanceKm": 0.96
+    },
+    {
+      "targetId": "vda_024",
+      "targetName": "Châtillon",
+      "mergedName": "Châtillon",
+      "qid": "Q34966",
+      "distanceKm": 0.53
+    },
+    {
+      "targetId": "vda_012",
+      "targetName": "Arvier",
+      "mergedName": "Arvier",
+      "qid": "Q34759",
+      "distanceKm": 1.95
+    },
+    {
+      "targetId": "vda_010",
+      "targetName": "Torgnon",
+      "mergedName": "Torgnon",
+      "qid": "Q35504",
+      "distanceKm": 1.52
+    },
+    {
+      "targetId": "vda_015",
+      "targetName": "Aymavilles",
+      "mergedName": "Aymavilles",
+      "qid": "Q34791",
+      "distanceKm": 2.29
+    },
+    {
+      "targetId": "vda_002",
+      "targetName": "Chamois",
+      "mergedName": "Chamois",
+      "qid": "Q34924",
+      "distanceKm": 0.76
+    },
+    {
+      "targetId": "vda_008",
+      "targetName": "Introd",
+      "mergedName": "Introd",
+      "qid": "Q35093",
+      "distanceKm": 0.44
+    },
+    {
+      "targetId": "vda_009",
+      "targetName": "Ollomont",
+      "mergedName": "Ollomont",
+      "qid": "Q35248",
+      "distanceKm": 1.8
+    },
+    {
+      "targetId": "vda_019",
+      "targetName": "Lillianes",
+      "mergedName": "Lillianes",
+      "qid": "Q35192",
+      "distanceKm": 2.21
+    },
+    {
+      "targetId": "vda_020",
+      "targetName": "Chambave",
+      "mergedName": "Chambave",
+      "qid": "Q34908",
+      "distanceKm": 2.98
+    },
+    {
+      "targetId": "vda_014",
+      "targetName": "Fontainemore",
+      "mergedName": "Fontainemore",
+      "qid": "Q35049",
+      "distanceKm": 2.56
+    },
+    {
+      "targetId": "vda_021",
+      "targetName": "Perloz",
+      "mergedName": "Perloz",
+      "qid": "Q35264",
+      "distanceKm": 6.28
+    },
+    {
+      "targetId": "vda_017",
+      "targetName": "Verrès",
+      "mergedName": "Verrès",
+      "qid": "Q35550",
+      "distanceKm": 0.36
+    },
+    {
+      "targetId": "vda_005",
+      "targetName": "Valpelline",
+      "mergedName": "Valpelline",
+      "qid": "Q35520",
+      "distanceKm": 1.07
+    },
+    {
+      "targetId": "vda_023",
+      "targetName": "Colle del Piccolo San Bernardo",
+      "mergedName": "Little St Bernard Pass",
+      "qid": "Q1345705",
+      "distanceKm": 0.03
+    },
+    {
+      "targetId": "vda_003",
+      "targetName": "Lago Blu",
+      "mergedName": "Lac Bleu",
+      "qid": "Q3661928",
+      "distanceKm": 0.76
+    },
+    {
+      "targetId": "vda_018",
+      "targetName": "La Salle",
+      "mergedName": "La Salle",
+      "qid": "Q35184",
+      "distanceKm": 5.25
+    }
+  ]
+}

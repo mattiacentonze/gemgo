@@ -60,8 +60,8 @@ test("renders the integrated application route", async () => {
   assert.match(html, /My Trip/i);
   assert.match(html, /GemPoints/i);
   assert.match(html, /Mapped prototype locations/i);
-  assert.match(html, />25<\/strong>/i);
-  assert.match(html, /Valle d’Aosta<!-- -->: <!-- -->25/i);
+  assert.match(html, />120<\/strong>/i);
+  assert.match(html, /Valle d’Aosta<!-- -->: <!-- -->120/i);
   assert.doesNotMatch(html, /Bavaria<!-- -->:/i);
   assert.doesNotMatch(html, /Tyrol/i);
 });

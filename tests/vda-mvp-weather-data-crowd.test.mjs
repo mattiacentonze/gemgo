@@ -165,8 +165,14 @@ test("Valle d'Aosta-only public MVP hides Bavaria across frontend, API and DB mi
   assert.match(catalogueSource, /publicAllExperiences/);
 
   const official = JSON.parse(await source("app/data/destinations.json"));
-  assert.equal(official.destinations.filter((d) => d.region === "Valle d'Aosta").length, 25);
+  const vdaEntries = official.destinations.filter((d) => d.region === "Valle d'Aosta");
+  assert.equal(vdaEntries.length, 120);
   assert.equal(official.destinations.filter((d) => d.region === "Bavaria").length, 25);
+  assert.equal(new Set(vdaEntries.map((d) => d.id)).size, 120);
+  const sourcesJson = JSON.parse(await source("app/data/vda-sources.json"));
+  assert.equal(sourcesJson.totalLocations, 120);
+  assert.equal(sourcesJson.sources.length, 120);
+  await access(new URL("../docs/vda-locations-sources.md", import.meta.url));
 
   const gemsApi = await source("app/api/gems/route.ts");
   assert.match(gemsApi, /activePublicRegionCodes/);

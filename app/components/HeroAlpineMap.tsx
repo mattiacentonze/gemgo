@@ -16,13 +16,13 @@ type StoryPoint = {
 };
 
 const DESKTOP_BOUNDS: [[number, number], [number, number]] = [
-  [45.44, 6.72],
-  [46.02, 7.98],
+  [45.36, 6.18],
+  [46.08, 7.92],
 ];
 
 const MOBILE_BOUNDS: [[number, number], [number, number]] = [
-  [45.48, 6.78],
-  [45.98, 7.92],
+  [45.42, 6.62],
+  [46.04, 7.94],
 ];
 
 // The markers are a demonstrative crowd-redistribution story across Valle d’Aosta,
@@ -96,7 +96,7 @@ const quadraticRoute = (
 
 const ROUTE_POINTS = quadraticRoute(
   [45.7969, 6.9689],
-  [45.94, 7.34],
+  [45.91, 7.31],
   [45.7492, 7.6197],
 );
 
