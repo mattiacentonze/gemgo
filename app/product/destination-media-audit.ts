@@ -120,7 +120,7 @@ const reviewedMedia: Record<
 
 const catalogueIds = [
   ...Array.from({ length: 25 }, (_, index) => `bav_${String(index + 1).padStart(3, "0")}`),
-  ...Array.from({ length: 25 }, (_, index) => `vda_${String(index + 1).padStart(3, "0")}`),
+  ...Array.from({ length: 120 }, (_, index) => `vda_${String(index + 1).padStart(3, "0")}`),
   "alpify-weisensee",
   "alpify-forgensee",
   "alpify-faulensee",

@@ -1,3 +1,5 @@
+import destinationData from "../data/destinations.json" with { type: "json" };
+import vdaSourcesData from "../data/vda-sources.json" with { type: "json" };
 import type { DestinationPracticalInfo, Season } from "./types";
 
 export type DestinationEditorial = {
@@ -141,6 +143,33 @@ const verifiedPracticalOverrides: Record<
       "The Bavarian Palace Department publishes seasonal hours and a 2026 regular admission of EUR 21; timed tickets can sell out.",
   },
 };
+
+const vdaSourceById = new Map(
+  vdaSourcesData.sources.map((entry) => [entry.id, entry]),
+);
+for (const destination of destinationData.destinations) {
+  if (catalogueEditorial[destination.id]) continue;
+  const sourceRecord = vdaSourceById.get(destination.id);
+  if (!sourceRecord?.wikidataUrl) continue;
+  const type = destination.destination_type.toLowerCase();
+  const isPassOrHighLake = /mountain pass|lake/.test(type);
+  const seasons = isPassOrHighLake ? green : all;
+  const peakSeasons: Season[] = isPassOrHighLake ? alpine : ["summer", "autumn"];
+  const caption =
+    destination.description.trim().length > 40
+      ? destination.description.trim()
+      : `${destination.name} — ${destination.description.trim().replace(/\.$/, "")} in Valle d’Aosta, Italy (source: Wikidata ${sourceRecord.wikidataId}).`;
+  catalogueEditorial[destination.id] = {
+    caption,
+    sourceUrl: sourceRecord.wikidataUrl,
+    sourceLabel: `Wikidata ${sourceRecord.wikidataId} (CC0-1.0)`,
+    seasons,
+    peakSeasons,
+    operationalNote: isPassOrHighLake
+      ? "Alpine road, pass and high-altitude lake access is seasonal; verify weather and opening status before departure."
+      : undefined,
+  };
+}
 
 for (const [id, editorial] of Object.entries(catalogueEditorial)) {
   const base = defaultPractical(

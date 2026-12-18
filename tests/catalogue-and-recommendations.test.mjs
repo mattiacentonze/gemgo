@@ -152,10 +152,10 @@ test("the explicit prompt interpretation synchronises region, tags and crowd pre
   assert.equal(interpreted.avoidCrowds, true);
 });
 
-test("all 66 prototype catalogue locations have factual editorial metadata and seasons", () => {
+test("all 161 prototype catalogue locations have factual editorial metadata and seasons", () => {
   const entries = Object.entries(catalogueEditorial);
   const validSeasons = new Set(["spring", "summer", "autumn", "winter"]);
-  assert.equal(entries.length, 66);
+  assert.equal(entries.length, 161);
   for (const [id, editorial] of entries) {
     assert(editorial.caption.trim().length > 35, `${id} caption`);
     assert.match(editorial.sourceUrl, /^https:\/\//, `${id} source URL`);
@@ -170,9 +170,9 @@ test("all 66 prototype catalogue locations have factual editorial metadata and s
   }
 });
 
-test("all 66 destinations have a persistent, honest media audit record", () => {
+test("all 161 destinations have a persistent, honest media audit record", () => {
   const entries = Object.entries(destinationMediaAudit);
-  assert.equal(entries.length, 66);
+  assert.equal(entries.length, 161);
   for (const [id, audit] of entries) {
     assert.match(audit.reviewedAt, /^2026-\d{2}-\d{2}$/, `${id} reviewedAt`);
     assert.equal(audit.minimumLandscapeRatio, 1.22, `${id} landscape policy`);
