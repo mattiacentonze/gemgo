@@ -5,7 +5,11 @@ import { useState } from "react";
 import ExperienceMap from "./ExperienceMap";
 import type { Locale } from "../domain";
 import { marketingCopy } from "../i18n/marketing";
-import { catalogueExperiences, catalogueSummary, totalCatalogueEntries } from "../product/catalogue";
+import {
+  publicCatalogueExperiences,
+  publicCatalogueSummary,
+  totalPublicCatalogueEntries,
+} from "../product/catalogue";
 
 type Props = {
   compact?: boolean;
@@ -29,11 +33,11 @@ export default function AlpineOverview({ compact = false, selectedRegion, onSele
     <div className={`alpine-overview alpine-overview-real ${compact ? "alpine-overview-compact" : ""}`}>
       <div className="alpine-overview-topline">
         <span className="eyebrow"><Mountain size={14} /> {text.coverage}</span>
-        <span className="demo-label">{totalCatalogueEntries} {text.catalogue}</span>
+        <span className="demo-label">{totalPublicCatalogueEntries} {text.catalogue}</span>
       </div>
       <div className="alpine-real-map-wrap">
         <ExperienceMap
-          experiences={catalogueExperiences}
+          experiences={publicCatalogueExperiences}
           className={compact ? "homepage-map-compact" : "homepage-map"}
           locale={locale}
           showLegend={false}
@@ -47,7 +51,7 @@ export default function AlpineOverview({ compact = false, selectedRegion, onSele
         </div>
       </div>
       <div className="region-count-row">
-        {Object.entries(catalogueSummary).map(([region, count]) => (
+        {Object.entries(publicCatalogueSummary).map(([region, count]) => (
           <button
             type="button"
             key={region}

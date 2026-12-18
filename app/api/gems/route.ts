@@ -4,6 +4,7 @@ import sharp from "sharp";
 
 import { createClient } from "../../../lib/supabase/server";
 import { regionCodes } from "../../domain";
+import { activePublicRegionCodes } from "../../product/catalogue";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -302,6 +303,7 @@ export async function POST(request: Request) {
       description.length < 20 ||
       description.length > 500 ||
       !regionCodes.includes(region as (typeof regionCodes)[number]) ||
+      !(activePublicRegionCodes as readonly string[]).includes(region) ||
       region === "all" ||
       !contributionCategories.includes(
         category as (typeof contributionCategories)[number],

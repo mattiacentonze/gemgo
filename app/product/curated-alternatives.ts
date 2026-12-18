@@ -29,6 +29,7 @@ export type CuratedScenarioAlternative = {
 
 export type CuratedScenario = {
   id: string;
+  region: "Bavaria" | "Valle d’Aosta";
   hotspot: string;
   aliases: string[];
   alternatives: CuratedScenarioAlternative[];
@@ -109,45 +110,45 @@ const toExperience = (place: CuratedPlace): Experience => {
 export const curatedScenarioExperiences = places.map(toExperience);
 
 export const curatedScenarios: CuratedScenario[] = [
-  { id: "courmayeur", hotspot: "Courmayeur", aliases: ["courmayeur"], provenance: "GemGo team tourism-expert sequence for the contest prototype", alternatives: [
+  { id: "courmayeur", region: "Valle d’Aosta", hotspot: "Courmayeur", aliases: ["courmayeur"], provenance: "GemGo team tourism-expert sequence for the contest prototype", alternatives: [
     { id: "expert-bosco-peuterey", travelNote: "Seasonal shuttle from Courmayeur", accessNote: "Public transport qualifies for the mobility bonus" },
     { id: "expert-big-bench-la-salle", travelNote: "About 28 min by car from Courmayeur" },
     { id: "expert-lenteney", travelNote: "About 18 min by car from the Big Bench" },
     { id: "expert-chatel-argent", travelNote: "About 13 min by car from Lenteney Waterfall" },
   ] },
-  { id: "cogne", hotspot: "Cogne", aliases: ["cogne"], provenance: "GemGo team tourism-expert sequence for the contest prototype", alternatives: [
+  { id: "cogne", region: "Valle d’Aosta", hotspot: "Cogne", aliases: ["cogne"], provenance: "GemGo team tourism-expert sequence for the contest prototype", alternatives: [
     { id: "expert-lillaz-falls", travelNote: "About 6 min by car from Cogne" },
     { id: "catalogue-vda_013", travelNote: "About 30 min by car from Lillaz" },
     { id: "catalogue-vda_007", travelNote: "About 41 min by car from Pont d’Aël" },
   ] },
-  { id: "aosta", hotspot: "Aosta", aliases: ["aosta"], provenance: "GemGo team tourism-expert sequence for the contest prototype", alternatives: [
+  { id: "aosta", region: "Valle d’Aosta", hotspot: "Aosta", aliases: ["aosta"], provenance: "GemGo team tourism-expert sequence for the contest prototype", alternatives: [
     { id: "catalogue-vda_022", travelNote: "About 3 min by car from Aosta" },
     { id: "expert-etrubles", travelNote: "About 21 min by car from MegaMuseo" },
     { id: "catalogue-vda_009", travelNote: "About 26 min by car from Étroubles" },
     { id: "expert-doues-aqueduct", travelNote: "About 21 min by car from Ollomont" },
   ] },
-  { id: "gressoney", hotspot: "Gressoney", aliases: ["gressoney", "gressoney-saint-jean"], provenance: "GemGo team tourism-expert sequence for the contest prototype", alternatives: [
+  { id: "gressoney", region: "Valle d’Aosta", hotspot: "Gressoney", aliases: ["gressoney", "gressoney-saint-jean"], provenance: "GemGo team tourism-expert sequence for the contest prototype", alternatives: [
     { id: "expert-niel", travelNote: "About 23 min by car from Gressoney" },
     { id: "catalogue-vda_014", travelNote: "About 22 min by car from Niel" },
     { id: "expert-pont-saint-martin", travelNote: "About 14 min by car from Fontainemore" },
   ] },
-  { id: "neuschwanstein", hotspot: "Neuschwanstein", aliases: ["neuschwanstein"], provenance: "GemGo team tourism-expert sequence for the contest prototype", alternatives: [
+  { id: "neuschwanstein", region: "Bavaria", hotspot: "Neuschwanstein", aliases: ["neuschwanstein"], provenance: "GemGo team tourism-expert sequence for the contest prototype", alternatives: [
     { id: "expert-hohes-schloss-fussen", travelNote: "Nearby Füssen; check the current drive from Hohenschwangau parking and walk to the castle", accessNote: "The castle galleries are not step-free" },
     { id: "expert-speiden", travelNote: "About 25 min by car from Neuschwanstein" },
     { id: "expert-eisenberg-ruin", travelNote: "About 10 min by car from Speiden" },
     { id: "expert-hohenfreyberg-ruin", travelNote: "Very close to Eisenberg; continue on foot", accessNote: "Walking qualifies for the highest mobility bonus" },
   ] },
-  { id: "koenigssee", hotspot: "Königssee", aliases: ["königssee", "konigssee", "koenigssee"], provenance: "GemGo team tourism-expert sequence for the contest prototype", alternatives: [
+  { id: "koenigssee", region: "Bavaria", hotspot: "Königssee", aliases: ["königssee", "konigssee", "koenigssee"], provenance: "GemGo team tourism-expert sequence for the contest prototype", alternatives: [
     { id: "expert-aschauerweiher", travelNote: "About 20 min by car from Königssee" },
     { id: "expert-kastensteinerwand", travelNote: "About 5–10 min by car from Aschauerweiher, then continue on foot" },
     { id: "expert-hoeglwoerther-see", travelNote: "About 25 min by car from Kastensteinerwand" },
   ] },
-  { id: "eibsee-zugspitze", hotspot: "Eibsee / Zugspitze", aliases: ["eibsee", "zugspitze"], provenance: "GemGo team tourism-expert sequence for the contest prototype", alternatives: [
+  { id: "eibsee-zugspitze", region: "Bavaria", hotspot: "Eibsee / Zugspitze", aliases: ["eibsee", "zugspitze"], provenance: "GemGo team tourism-expert sequence for the contest prototype", alternatives: [
     { id: "expert-barmsee", travelNote: "About 30 min by car from Eibsee" },
     { id: "expert-grubsee", travelNote: "About 5 min by car from Barmsee" },
     { id: "expert-kruen", travelNote: "About 5 min by car from Grubsee" },
   ] },
-  { id: "chiemsee", hotspot: "Chiemsee", aliases: ["chiemsee"], provenance: "GemGo team tourism-expert sequence for the contest prototype", alternatives: [
+  { id: "chiemsee", region: "Bavaria", hotspot: "Chiemsee", aliases: ["chiemsee"], provenance: "GemGo team tourism-expert sequence for the contest prototype", alternatives: [
     { id: "expert-tinninger-see", travelNote: "About 25–30 min by car from Chiemsee" },
     { id: "expert-simsseemoos", travelNote: "About 10 min by car from Tinninger See" },
     { id: "expert-riedering", travelNote: "About 5–10 min by car from Simsseemoos" },
@@ -156,9 +157,17 @@ export const curatedScenarios: CuratedScenario[] = [
 
 const normalize = (value: string) => value.toLocaleLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
-export const curatedScenarioFor = (preferences: Pick<SearchPreferences, "origin" | "prompt">) => {
+export const curatedScenarioFor = (
+  preferences: Pick<SearchPreferences, "origin" | "prompt"> & {
+    region?: SearchPreferences["region"];
+  },
+) => {
   const input = normalize(`${preferences.origin} ${preferences.prompt}`);
-  return curatedScenarios.find((scenario) => scenario.aliases.some((alias) => input.includes(normalize(alias))));
+  return curatedScenarios.find(
+    (scenario) =>
+      (!preferences.region || scenario.region === preferences.region) &&
+      scenario.aliases.some((alias) => input.includes(normalize(alias))),
+  );
 };
 
 export const curatedAlternativeFor = (scenario: CuratedScenario | undefined, experienceId: string) =>

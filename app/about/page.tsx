@@ -40,12 +40,12 @@ const content = {
     solutionTitle: "Redirect a choice, without restricting a journey",
     solutionBody:
       "GemGo turns interests, time, mobility and crowd preference into transparent alternatives. It explains the trade-off, rewards verified lower-impact choices and helps value circulate through more Alpine communities.",
-    today: "Prototype today",
+    today: "MVP pilot today",
     todayBody:
-      "Deterministic, explainable ranking across 66 mapped prototype locations in two EUSALP pilot regions, with maps, routing, live weather where available and clearly labelled demo rewards.",
+      "Deterministic, explainable ranking across 25 active Valle d’Aosta pilot locations (built on a multi-region EUSALP architecture ready to re-enable additional Alpine regions), with maps, routing, MET Norway weather forecasts and clearly labelled demo rewards.",
     factsRegions: "EUSALP regions",
-    factsPilots: "pilot regions · Bavaria and Valle d’Aosta",
-    factsMapped: "mapped prototype locations",
+    factsPilots: "active MVP pilot region · Valle d’Aosta",
+    factsMapped: "active Valle d’Aosta pilot locations",
     future: "After validation and partnerships",
     futureBody:
       "Validated crowd forecasting, territorial data agreements, production accounts, real local offers and privacy-preserving impact reporting.",
@@ -86,12 +86,12 @@ const content = {
     solutionTitle: "Riorientare una scelta, senza limitare un viaggio",
     solutionBody:
       "GemGo trasforma interessi, tempo, mobilità e preferenze sull’affollamento in alternative trasparenti. Spiega il compromesso, premia scelte verificate a minore impatto e distribuisce valore tra più comunità alpine.",
-    today: "Prototipo attuale",
+    today: "Pilota MVP attuale",
     todayBody:
-      "Ranking deterministico e spiegabile su 66 località mappate nel prototipo in due regioni pilota EUSALP, con mappe, routing, meteo live dove disponibile e premi demo chiaramente indicati.",
+      "Ranking deterministico e spiegabile su 25 località attive del pilota Valle d’Aosta (su architettura multi-regione EUSALP pronta ad attivare altre regioni alpine), con mappe, routing, previsioni meteo MET Norway e premi demo chiaramente indicati.",
     factsRegions: "regioni EUSALP",
-    factsPilots: "regioni pilota · Baviera e Valle d’Aosta",
-    factsMapped: "località mappate nel prototipo",
+    factsPilots: "regione pilota MVP attiva · Valle d’Aosta",
+    factsMapped: "località attive in Valle d’Aosta",
     future: "Dopo validazione e partnership",
     futureBody:
       "Previsioni validate dell’affollamento, accordi territoriali sui dati, account di produzione, offerte locali reali e misurazione d’impatto rispettosa della privacy.",
@@ -132,12 +132,12 @@ const content = {
     solutionTitle: "Eine Wahl umlenken, ohne eine Reise einzuschränken",
     solutionBody:
       "GemGo übersetzt Interessen, Zeit, Mobilität und Besucherpräferenz in transparente Alternativen, erklärt Kompromisse und belohnt verifizierte, schonendere Entscheidungen.",
-    today: "Prototyp heute",
+    today: "MVP-Pilot heute",
     todayBody:
-      "Erklärbares deterministisches Ranking für 66 im Prototyp kartierte Orte in zwei EUSALP-Pilotregionen, mit Karten, Routing, Live-Wetter und klar markierten Demo-Prämien.",
+      "Erklärbares deterministisches Ranking für 25 aktive Orte im Aostatal-Piloten (auf einer EUSALP-Mehrfachregions-Architektur für spätere Erweiterungen), mit Karten, Routing, MET-Norway-Wettervorhersagen und klar markierten Demo-Prämien.",
     factsRegions: "EUSALP-Regionen",
-    factsPilots: "Pilotregionen · Bayern und Aostatal",
-    factsMapped: "im Prototyp kartierte Orte",
+    factsPilots: "aktive MVP-Pilotregion · Aostatal",
+    factsMapped: "aktive Orte im Aostatal",
     future: "Nach Validierung und Partnerschaften",
     futureBody:
       "Validierte Besucherprognosen, territoriale Datenvereinbarungen, Produktivkonten, echte lokale Angebote und datenschutzfreundliche Wirkungsmessung.",
@@ -178,12 +178,12 @@ const content = {
     solutionTitle: "Réorienter un choix, sans restreindre un voyage",
     solutionBody:
       "GemGo transforme intérêts, temps, mobilité et préférence d’affluence en alternatives transparentes, explique le compromis et récompense les choix vérifiés à moindre impact.",
-    today: "Prototype actuel",
+    today: "Pilote MVP actuel",
     todayBody:
-      "Classement déterministe et explicable de 66 lieux cartographiés dans le prototype, dans deux régions pilotes EUSALP, avec cartes, itinéraires, météo en direct et récompenses démo signalées.",
+      "Classement déterministe et explicable de 25 lieux actifs du pilote Vallée d’Aoste (sur une architecture multi-régions EUSALP prête pour l’expansion alpine), avec cartes, itinéraires, prévisions MET Norway et récompenses démo signalées.",
     factsRegions: "régions EUSALP",
-    factsPilots: "régions pilotes · Bavière et Vallée d’Aoste",
-    factsMapped: "lieux cartographiés dans le prototype",
+    factsPilots: "région pilote MVP active · Vallée d’Aoste",
+    factsMapped: "lieux actifs en Vallée d’Aoste",
     future: "Après validation et partenariats",
     futureBody:
       "Prévision validée, accords territoriaux de données, comptes de production, offres locales réelles et mesure d’impact respectueuse de la vie privée.",
@@ -224,12 +224,12 @@ const content = {
     solutionTitle: "Preusmeriti izbiro, ne omejiti potovanja",
     solutionBody:
       "GemGo interese, čas, mobilnost in željo glede gneče spremeni v pregledne alternative, pojasni kompromis in nagradi potrjene izbire z manjšim vplivom.",
-    today: "Današnji prototip",
+    today: "Aktivni pilot MVP",
     todayBody:
-      "Pojasnljivo deterministično razvrščanje 66 lokacij, kartiranih v prototipu, v dveh pilotnih regijah EUSALP, z zemljevidi, potmi, živim vremenom in jasno označenimi demo nagradami.",
+      "Pojasnljivo deterministično razvrščanje 25 aktivnih lokacij pilota Doline Aoste (na večregionalni arhitekturi EUSALP za prihodnjo širitev), z zemljevidi, potmi, vremenskimi napovedmi MET Norway in jasno označenimi demo nagradami.",
     factsRegions: "regij EUSALP",
-    factsPilots: "pilotni regiji · Bavarska in Dolina Aoste",
-    factsMapped: "lokacij, kartiranih v prototipu",
+    factsPilots: "aktivna pilotna regija MVP · Dolina Aoste",
+    factsMapped: "aktivnih lokacij v Dolini Aoste",
     future: "Po validaciji in partnerstvih",
     futureBody:
       "Potrjene napovedi obiska, ozemeljski podatkovni dogovori, produkcijski računi, prave lokalne ponudbe in zasebnosti prijazno merjenje učinka.",
@@ -313,12 +313,12 @@ export default function AboutPage() {
         </div>
         <div>
           <MapPinned />
-          <strong>2</strong>
+          <strong>1</strong>
           <span>{t.factsPilots}</span>
         </div>
         <div>
           <Mountain />
-          <strong>66</strong>
+          <strong>25</strong>
           <span>{t.factsMapped}</span>
         </div>
       </section>

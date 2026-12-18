@@ -59,6 +59,24 @@ const localDestinationMedia: Record<string, Media[]> = {
       title: "Real aerial photograph of Hohes Schloss Füssen from the southwest",
     },
   ],
+  "Fénis Castle": [
+    {
+      url: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/F%C3%A9nis_Castle.jpg/960px-F%C3%A9nis_Castle.jpg",
+      source: "https://commons.wikimedia.org/wiki/File:F%C3%A9nis_Castle.jpg",
+      author: "Einaz80",
+      license: "CC BY-SA 4.0 · Wikimedia Commons thumbnail",
+      title: "Fénis Castle in Valle d’Aosta",
+    },
+  ],
+  Châtillon: [
+    {
+      url: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Ch%C3%A2tillon_vista_dal_castello_di_Ussel..JPG/960px-Ch%C3%A2tillon_vista_dal_castello_di_Ussel..JPG",
+      source: "https://commons.wikimedia.org/wiki/File:Ch%C3%A2tillon_vista_dal_castello_di_Ussel..JPG",
+      author: "Patafisik",
+      license: "CC BY-SA 3.0 · Wikimedia Commons thumbnail",
+      title: "Châtillon and the valley seen from Ussel Castle",
+    },
+  ],
   "Falkenstein Ruin Pfronten": [
     {
       url: "/assets/falkenstein-pfronten-ridge.webp",

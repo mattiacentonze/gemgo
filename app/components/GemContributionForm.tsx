@@ -13,6 +13,7 @@ import {
 import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
 
 import { regionCodes, type Locale, type RegionCode } from "../domain";
+import { activePublicRegionCodes } from "../product/catalogue";
 import { msg } from "../i18n/catalogs";
 
 type Props = {
@@ -477,9 +478,15 @@ export default function GemContributionForm({ locale }: Props) {
             <label>
               <span>{t("contribute.region")}</span>
               <select name="region" defaultValue="aosta" required>
-                {regionCodes.filter((value): value is Exclude<RegionCode, "all"> => value !== "all").map((value) => (
-                  <option key={value} value={value}>{t(`data.region.${value}`)}</option>
-                ))}
+                {regionCodes
+                  .filter(
+                    (value): value is Exclude<RegionCode, "all"> =>
+                      value !== "all" &&
+                      (activePublicRegionCodes as readonly string[]).includes(value),
+                  )
+                  .map((value) => (
+                    <option key={value} value={value}>{t(`data.region.${value}`)}</option>
+                  ))}
               </select>
             </label>
             <label>

@@ -6,15 +6,19 @@ import type {
   TransportMode,
 } from "./types";
 import { seasonForDate } from "./catalogue-editorial.ts";
+import {
+  buildCrowdAssessment,
+  type CrowdAssessment,
+} from "./crowd-score.ts";
 import { curatedAlternativeFor, curatedScenarioFor } from "./curated-alternatives.ts";
+import {
+  isAdverseOutdoorWeather,
+  isFreezingOrSnowWeather,
+  type WeatherContext,
+} from "./weather.ts";
 
+export type { CrowdAssessment, WeatherContext };
 export type OriginPoint = { label: string; lat: number; lng: number };
-export type WeatherContext = {
-  temperature?: number;
-  precipitationProbability?: number;
-  weatherCode?: number;
-  source: "live" | "forecast" | "unavailable";
-};
 
 export type RankedExperience = {
   experience: Experience;
@@ -22,6 +26,7 @@ export type RankedExperience = {
   label: "Best match" | "Quietest choice" | "Most local impact";
   travelMinutes: number | null;
   reasons: string[];
+  crowdAssessment: CrowdAssessment;
 };
 
 const interestMap: Record<string, ExperienceKind[]> = {
@@ -237,6 +242,7 @@ const eligibilityFor = (
   preferences: SearchPreferences,
   origin: OriginPoint | null,
   routeTimes: Record<string, number>,
+  weather?: WeatherContext,
 ) => {
   const travelMinutes =
     routeTimes[experience.id] ??
@@ -245,6 +251,10 @@ const eligibilityFor = (
   const totalRequired = experience.durationMinutes + (travelMinutes ?? 0) * 2;
   const curatedScenario = curatedScenarioFor(preferences);
   const curatedAlternative = curatedAlternativeFor(curatedScenario, experience.id);
+  const crowdAssessment = buildCrowdAssessment(experience, {
+    visitDateTime: preferences.startsAt,
+    weather,
+  });
   const regionFits =
     !preferences.region || experience.region === preferences.region;
   const requiredKindsFit = Boolean(curatedAlternative) ||
@@ -254,7 +264,7 @@ const eligibilityFor = (
   );
   const difficultyFits = Boolean(curatedAlternative) ||
     preferences.difficulty !== "easy" || experience.difficulty === "easy";
-  const crowdFits = !preferences.avoidCrowds || experience.crowd !== "high";
+  const crowdFits = !preferences.avoidCrowds || crowdAssessment.effectiveLevel !== "high";
   const travelFits =
     !origin || travelMinutes === null || travelMinutes <= preferences.maxTravelMinutes;
   const selectedSeason = seasonForDate(preferences.startsAt);
@@ -268,6 +278,7 @@ const eligibilityFor = (
     travelMinutes,
     totalWindow,
     totalRequired,
+    crowdAssessment,
     eligible:
       regionFits &&
       requiredKindsFit &&
@@ -287,13 +298,19 @@ export const getEligibleExperiences = (
   options: {
     origin: OriginPoint | null;
     routeTimes?: Record<string, number>;
+    weather?: WeatherContext;
   },
 ) => {
   const routeTimes = options.routeTimes ?? {};
   const eligible = experiences.filter(
     (experience) =>
-      eligibilityFor(experience, preferences, options.origin, routeTimes)
-        .eligible,
+      eligibilityFor(
+        experience,
+        preferences,
+        options.origin,
+        routeTimes,
+        options.weather,
+      ).eligible,
   );
   const curatedScenario = curatedScenarioFor(preferences);
   if (!curatedScenario) return eligible;
@@ -313,8 +330,10 @@ const scoreExperience = (
     preferences,
     origin,
     routeTimes,
+    weather,
   );
   const travelMinutes = eligibility.travelMinutes;
+  const crowdAssessment = eligibility.crowdAssessment;
   const selectedKinds = preferences.kinds.length > 0 ? preferences.kinds : ["nature"];
   const kindMatches = experience.kind.filter((kind) => selectedKinds.includes(kind)).length;
   const totalWindow = eligibility.totalWindow;
@@ -329,15 +348,42 @@ const scoreExperience = (
   else if (travelMinutes !== null) score -= Math.min(35, travelMinutes - preferences.maxTravelMinutes);
   if (totalRequired <= totalWindow) score += 18;
   else score -= Math.min(30, Math.round((totalRequired - totalWindow) / 10));
-  if (experience.crowd === "low") score += 18;
-  if (experience.crowd === "moderate") score += 6;
-  if (experience.crowd === "high") score -= 14;
+
+  // Score crowd using the deterministic crowd assessment (separating observed vs estimated)
+  const effectiveCrowd = crowdAssessment.effectiveLevel;
+  if (effectiveCrowd === "low") score += 18;
+  if (effectiveCrowd === "moderate") score += 6;
+  if (effectiveCrowd === "high") score -= 14;
+  score += Math.round((50 - crowdAssessment.effectiveScore) * 0.16);
+
   if (allNeedsFit) score += preferences.needs.length * 8;
   else score -= 35;
-  if ((weather.precipitationProbability ?? 0) >= 50) {
-    if (experience.kind.includes("culture")) score += 12;
-    if (experience.kind.includes("hiking") && !experience.kind.includes("culture")) score -= 10;
+
+  const adverseWeather =
+    isAdverseOutdoorWeather(weather) ||
+    (weather.precipitationProbability ?? 0) >= 50;
+  const freezingWeather = isFreezingOrSnowWeather(weather);
+  const indoorCompatible =
+    experience.kind.includes("culture") ||
+    experience.kind.includes("museum") ||
+    experience.kind.includes("villages");
+
+  if (adverseWeather) {
+    if (indoorCompatible) score += 12;
+    if (
+      (experience.kind.includes("hiking") || experience.kind.includes("water")) &&
+      !experience.kind.includes("culture") &&
+      !experience.kind.includes("museum")
+    ) {
+      score -= 12;
+    }
+  } else if (freezingWeather) {
+    if (experience.kind.includes("winter") || indoorCompatible) score += 6;
+    if (experience.kind.includes("water") && !experience.kind.includes("winter")) {
+      score -= 8;
+    }
   }
+
   if (experience.validation === "Verified Gem") score += 8;
   if (experience.validation === "Locally reviewed") score += 5;
   if (experience.partner) score += 4;
@@ -347,20 +393,6 @@ const scoreExperience = (
   const curatedScenario = curatedScenarioFor(preferences);
   const scenarioIndex = curatedScenario?.alternatives.findIndex((alternative) => alternative.id === experience.id) ?? -1;
   if (scenarioIndex >= 0) score += 240 - scenarioIndex * 18;
-  if (preferences.startsAt) {
-    const visitDate = new Date(preferences.startsAt);
-    const isWeekend = visitDate.getDay() === 0 || visitDate.getDay() === 6;
-    const monthDay = `${String(visitDate.getMonth() + 1).padStart(2, "0")}-${String(visitDate.getDate()).padStart(2, "0")}`;
-    const commonHolidays = new Set(["01-01", "05-01", "12-25", "12-26"]);
-    const regionalHolidays = experience.region === "Bavaria"
-      ? new Set(["01-06", "08-15", "10-03", "11-01"])
-      : new Set(["04-25", "06-02", "08-15", "11-01", "12-08"]);
-    const isDeterministicHoliday = commonHolidays.has(monthDay) || regionalHolidays.has(monthDay);
-    if (isWeekend && experience.crowd === "high") score -= 12;
-    if (isWeekend && experience.crowd === "low") score += 4;
-    if (isDeterministicHoliday && experience.crowd === "high") score -= 10;
-    if (isDeterministicHoliday && experience.crowd === "low") score += 3;
-  }
   if (origin) {
     const pilotIds = origin.lat >= 47
       ? ["catalogue-bav_020", "catalogue-bav_013", "catalogue-bav_014"]
@@ -369,7 +401,14 @@ const scoreExperience = (
     if (demoRank >= 0) score += 42 - demoRank * 6;
   }
 
-  return { score, travelMinutes, allNeedsFit, totalRequired, totalWindow };
+  return {
+    score,
+    travelMinutes,
+    allNeedsFit,
+    totalRequired,
+    totalWindow,
+    crowdAssessment,
+  };
 };
 
 const reasonsFor = (
@@ -377,6 +416,7 @@ const reasonsFor = (
   preferences: SearchPreferences,
   travelMinutes: number | null,
   weather: WeatherContext,
+  crowdAssessment: CrowdAssessment,
 ) => {
   const reasons: string[] = [];
   const curatedScenario = curatedScenarioFor(preferences);
@@ -392,9 +432,17 @@ const reasonsFor = (
     const remainder = travelMinutes % 60;
     reasons.push(`Reachable in about ${hours ? `${hours}h${remainder ? ` ${remainder}m` : ""}` : `${travelMinutes}m`}`);
   }
-  if (experience.crowd === "low") reasons.push(`Lower estimated crowd during ${experience.crowdWindow}`);
-  else reasons.push(`A lower-pressure arrival window is available`);
-  if ((weather.precipitationProbability ?? 0) >= 50 && experience.kind.includes("culture")) reasons.push("More resilient to expected rain");
+  if (crowdAssessment.effectiveLevel === "low") {
+    reasons.push(`Lower estimated crowd during ${crowdAssessment.estimated.recommendedWindow}`);
+  } else {
+    reasons.push(`Lower-pressure arrival window estimated around ${crowdAssessment.estimated.recommendedWindow}`);
+  }
+  if (
+    (isAdverseOutdoorWeather(weather) || (weather.precipitationProbability ?? 0) >= 50) &&
+    (experience.kind.includes("culture") || experience.kind.includes("museum"))
+  ) {
+    reasons.push("More resilient to expected wet or windy weather");
+  }
   if (preferences.needs.length > 0 && preferences.needs.every((need) => needFit(experience, need))) reasons.push("Compatible with your specific needs");
   const selectedSeason = seasonForDate(preferences.startsAt);
   if (experience.seasons?.includes(selectedSeason)) reasons.push(`Suitable for a ${selectedSeason} visit`);
@@ -414,6 +462,7 @@ export const rankExperiences = (
   const eligible = getEligibleExperiences(experiences, preferences, {
     origin: options.origin,
     routeTimes,
+    weather: options.weather,
   });
   const scored = eligible
     .map((experience) => {
@@ -423,7 +472,14 @@ export const rankExperiences = (
         score: result.score,
         travelMinutes: result.travelMinutes,
         allNeedsFit: result.allNeedsFit,
-        reasons: reasonsFor(experience, preferences, result.travelMinutes, options.weather),
+        crowdAssessment: result.crowdAssessment,
+        reasons: reasonsFor(
+          experience,
+          preferences,
+          result.travelMinutes,
+          options.weather,
+          result.crowdAssessment,
+        ),
       };
     })
     .filter((item) => item.allNeedsFit)
@@ -435,8 +491,10 @@ export const rankExperiences = (
   const quietest = source
     .filter((item) => item.experience.id !== best?.experience.id)
     .sort((first, second) => {
-      const crowdOrder = { low: 0, moderate: 1, high: 2 };
-      return crowdOrder[first.experience.crowd] - crowdOrder[second.experience.crowd] || second.score - first.score;
+      return (
+        first.crowdAssessment.effectiveScore - second.crowdAssessment.effectiveScore ||
+        second.score - first.score
+      );
     })[0];
   const excludedIds = new Set([best?.experience.id, quietest?.experience.id]);
   const localImpact = source
