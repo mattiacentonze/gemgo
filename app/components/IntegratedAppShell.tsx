@@ -76,11 +76,12 @@ import {
   transportLabel,
 } from "../i18n/pan-ui";
 import {
-  allExperiences,
-  catalogueExperiences,
-  catalogueSummary,
-  pilotRegions,
-  totalCatalogueEntries,
+  activePublicRegions,
+  isPubliclyVisibleRegion,
+  publicAllExperiences as allExperiences,
+  publicCatalogueExperiences as catalogueExperiences,
+  publicCatalogueSummary as catalogueSummary,
+  totalPublicCatalogueEntries as totalCatalogueEntries,
   type PilotRegion,
 } from "../product/catalogue";
 import type { TransitAccessPlan } from "../product/transit";
@@ -1713,10 +1714,13 @@ function IntegratedAppShellForIdentity({
       if (regionParam === "aosta" || regionParam === "valle-d-aosta" || regionParam === "vda") {
         setPreferences((current) => ({ ...current, region: "Valle d’Aosta" }));
         setMapFocus((current) => ({ region: "Valle d’Aosta", requestId: current.requestId + 1 }));
-      } else if (regionParam === "bavaria" || regionParam === "bayern") {
+      } else if (
+        (regionParam === "bavaria" || regionParam === "bayern") &&
+        isPubliclyVisibleRegion("Bavaria")
+      ) {
         setPreferences((current) => ({ ...current, region: "Bavaria" }));
         setMapFocus((current) => ({ region: "Bavaria", requestId: current.requestId + 1 }));
-      } else if (regionParam === "all") {
+      } else if (regionParam === "all" && activePublicRegions.length > 1) {
         setPreferences((current) => ({ ...current, region: null }));
       }
       const experienceMatch = path.match(/^\/app\/experience\/([^/]+)$/);
@@ -1957,9 +1961,14 @@ function IntegratedAppShellForIdentity({
       setOriginMode("place");
       setOriginMessage(`${mvp.inside} ${explicitOrigin.name}`);
     }
+    const safeRegion: SearchPreferences["region"] =
+      interpreted.region && isPubliclyVisibleRegion(interpreted.region)
+        ? interpreted.region
+        : activePublicRegions[0];
     return {
       preferences: {
         ...interpreted,
+        region: safeRegion,
         origin: explicitOrigin?.name ?? interpreted.origin,
         originMode: explicitOrigin ? "place" : originMode,
       },
@@ -2820,10 +2829,13 @@ function IntegratedAppShellForIdentity({
                       <div className="choice-grid region-grid">
                         {(
                           [
-                            [null, t.allRegions],
-                            ["Bavaria", "Bavaria"],
-                            ["Valle d’Aosta", "Valle d’Aosta"],
-                          ] as const
+                            ...(activePublicRegions.length > 1
+                              ? ([[null, t.allRegions]] as const)
+                              : []),
+                            ...activePublicRegions.map(
+                              (region) => [region, region] as const,
+                            ),
+                          ]
                         ).map(([region, label]) => (
                           <button
                             type="button"
@@ -3811,7 +3823,7 @@ function MapRegionControls({
   onSelect: (region: PilotRegion) => void;
 }) {
   const visibleCounts = new Map<PilotRegion, number>(
-    pilotRegions.map((region) => [
+    activePublicRegions.map((region) => [
       region,
       experiences.filter((experience) => experience.region === region).length,
     ]),
@@ -3821,7 +3833,7 @@ function MapRegionControls({
       className="app-region-controls"
       aria-label={tr(locale, "Map areas", "Aree della mappa")}
     >
-      {pilotRegions.map((region) => (
+      {activePublicRegions.map((region) => (
         <button
           type="button"
           key={region}
@@ -4626,7 +4638,7 @@ function RewardsPage({
       .map((event) => event.metadata?.experienceId)
       .filter((id): id is string => Boolean(id)),
   );
-  const collectionBadges = pilotRegions.flatMap((region) => {
+  const collectionBadges = activePublicRegions.flatMap((region) => {
     const regional = allExperiences.filter(
       (experience) => experience.region === region && experience.catalogueSource !== "team-expert",
     );

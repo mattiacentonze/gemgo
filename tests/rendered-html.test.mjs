@@ -40,10 +40,12 @@ test("renders the overtourism-first pan-Alpine product story", async () => {
   assert.match(html, /Find a better/i);
   assert.match(html, /Alpine alternative/i);
   assert.match(html, /Find a better alternative/i);
-  assert.match(html, /Neuschwanstein Castle/i);
-  assert.match(html, /Hohes Schloss Füssen/i);
-  assert.match(html, /Short drive to Füssen/i);
+  assert.match(html, /Fénis Castle/i);
+  assert.match(html, /Châtillon/i);
+  assert.match(html, /Valle d’Aosta/i);
   assert.doesNotMatch(html, /About 30 min away/i);
+  assert.doesNotMatch(html, /Neuschwanstein Castle/i);
+  assert.doesNotMatch(html, /Hohes Schloss Füssen/i);
   assert.match(html, /href="\/about"/i);
   assert.match(html, /Popular plans concentrate pressure/i);
   assert.match(html, /choose better/i);
@@ -58,9 +60,9 @@ test("renders the integrated application route", async () => {
   assert.match(html, /My Trip/i);
   assert.match(html, /GemPoints/i);
   assert.match(html, /Mapped prototype locations/i);
-  assert.match(html, />66<\/strong>/i);
-  assert.match(html, /Bavaria<!-- -->: <!-- -->41/i);
+  assert.match(html, />25<\/strong>/i);
   assert.match(html, /Valle d’Aosta<!-- -->: <!-- -->25/i);
+  assert.doesNotMatch(html, /Bavaria<!-- -->:/i);
   assert.doesNotMatch(html, /Tyrol/i);
 });
 

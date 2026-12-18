@@ -137,7 +137,10 @@ test("landing comparison cards use curated automatic galleries without manual co
   assert.match(gallery, /"Neuschwanstein Castle": \[/);
   assert.match(gallery, /"Falkenstein Ruin Pfronten": \[/);
   assert.match(gallery, /"Hohes Schloss Füssen": \[/);
-  assert.match(comparison, /Hohes Schloss Füssen/);
+  assert.match(gallery, /"Fénis Castle": \[/);
+  assert.match(gallery, /Châtillon: \[/);
+  assert.match(comparison, /Fénis Castle/);
+  assert.match(comparison, /Châtillon/);
   assert.doesNotMatch(comparison, /About 30 min away/);
   assert.match(gallery, /window\.setInterval/);
   assert.match(gallery, /prefers-reduced-motion: reduce/);
@@ -150,7 +153,7 @@ test("the About story connects the founding anecdote to overtourism and the resp
   assert.match(about, /Neuschwanstein/);
   assert.match(about, /environmental and social pressure/);
   assert.match(about, /Redirect a choice, without restricting a journey/);
-  assert.match(about, /EUSALP-Pilotregionen|EUSALP pilot regions/);
+  assert.match(about, /EUSALP-Pilotregion|EUSALP regions/);
 });
 
 test("legacy product paths redirect to the integrated app instead of duplicating the landing page", async () => {

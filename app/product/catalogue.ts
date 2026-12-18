@@ -16,6 +16,18 @@ type CatalogueSource = "official-team" | "alpify";
 export const pilotRegions = ["Bavaria", "Valle d’Aosta"] as const;
 export type PilotRegion = (typeof pilotRegions)[number];
 
+/**
+ * Regions currently exposed on public GemGo surfaces during the Valle d'Aosta
+ * MVP. Non-listed regions remain preserved in the catalogue and database for
+ * future expansion without deleting any underlying data.
+ */
+export const activePublicRegions = [
+  "Valle d’Aosta",
+] as const satisfies readonly PilotRegion[];
+export const activePublicRegionCodes = ["aosta"] as const;
+export const isPubliclyVisibleRegion = (region: string): boolean =>
+  (activePublicRegions as readonly string[]).includes(region);
+
 export const catalogueMetadata = {
   scope: "Hackathon prototype catalogue",
   officialTeam: {
@@ -457,3 +469,21 @@ export const catalogueSummary = catalogueDestinations.reduce<
 export const totalCatalogueEntries = catalogueExperiences.length;
 export const totalCuratedScenarioEntries = curatedScenarioExperiences.length;
 export const totalMappedPrototypeLocations = allExperiences.length;
+
+export const publicCatalogueDestinations = catalogueDestinations.filter(
+  (destination) => isPubliclyVisibleRegion(destination.region),
+);
+export const publicCatalogueExperiences = catalogueExperiences.filter(
+  (experience) => isPubliclyVisibleRegion(experience.region),
+);
+export const publicAllExperiences = allExperiences.filter((experience) =>
+  isPubliclyVisibleRegion(experience.region),
+);
+export const publicCatalogueSummary = publicCatalogueDestinations.reduce<
+  Record<string, number>
+>((summary, destination) => {
+  summary[destination.region] = (summary[destination.region] ?? 0) + 1;
+  return summary;
+}, {});
+export const totalPublicCatalogueEntries = publicCatalogueExperiences.length;
+export const totalPublicMappedLocations = publicAllExperiences.length;

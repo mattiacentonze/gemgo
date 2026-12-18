@@ -156,6 +156,36 @@ test("IntegratedAppShell scopes GemDrop, trip building and default map focus to 
   assert.match(shell, /regionParam === "aosta"/);
 });
 
+test("Valle d'Aosta-only public MVP hides Bavaria across frontend, API and DB migration without deleting data", async () => {
+  const catalogueSource = await source("app/product/catalogue.ts");
+  assert.match(catalogueSource, /pilotRegions = \["Bavaria", "Valle d’Aosta"\]/);
+  assert.match(catalogueSource, /activePublicRegions = \[\s*"Valle d’Aosta",\s*\]/);
+  assert.match(catalogueSource, /activePublicRegionCodes = \["aosta"\]/);
+  assert.match(catalogueSource, /publicCatalogueExperiences/);
+  assert.match(catalogueSource, /publicAllExperiences/);
+
+  const official = JSON.parse(await source("app/data/destinations.json"));
+  assert.equal(official.destinations.filter((d) => d.region === "Valle d'Aosta").length, 25);
+  assert.equal(official.destinations.filter((d) => d.region === "Bavaria").length, 25);
+
+  const gemsApi = await source("app/api/gems/route.ts");
+  assert.match(gemsApi, /activePublicRegionCodes/);
+
+  const contributionForm = await source("app/components/GemContributionForm.tsx");
+  assert.match(contributionForm, /activePublicRegionCodes/);
+
+  const migration = await source(
+    "supabase/migrations/20261218130000_vda_mvp_public_region_visibility.sql",
+  );
+  assert.match(migration, /create table if not exists public\.pilot_regions/);
+  assert.match(migration, /\('aosta', 'Valle d’Aosta', true\)/);
+  assert.match(migration, /\('bavaria', 'Bavaria', false\)/);
+  assert.match(migration, /accommodation_records_public_read/);
+  assert.match(migration, /destination_content_public_read/);
+  assert.match(migration, /destination_media_public_read/);
+  assert.doesNotMatch(migration, /delete from/i);
+});
+
 // --- Task 2: MET Norway Locationforecast proxy & weather integration ---
 
 test("MET Norway client truncates coordinates to 4 decimals, sends User-Agent, caches until Expires and revalidates with If-Modified-Since", async () => {

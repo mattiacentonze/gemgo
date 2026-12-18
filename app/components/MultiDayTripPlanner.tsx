@@ -2,7 +2,7 @@
 
 import { CalendarDays, ChevronDown, ChevronUp, Download, Plus, Route, Trash2 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
-import { allExperiences } from "../product/integrated-data";
+import { publicAllExperiences } from "../product/integrated-data";
 import type { SavedTrip } from "../product/storage";
 import type { Locale } from "../domain";
 import type { TransportMode } from "../product/types";
@@ -97,7 +97,7 @@ export default function MultiDayTripPlanner({ trips, locale }: { trips: SavedTri
   );
   const routeExperiences = useMemo(
     () => orderedTrips.flatMap((trip) => {
-      const experience = allExperiences.find((item) => item.id === trip.trip.experienceId);
+      const experience = publicAllExperiences.find((item) => item.id === trip.trip.experienceId);
       return experience ? [experience] : [];
     }),
     [orderedTrips],
@@ -186,7 +186,7 @@ export default function MultiDayTripPlanner({ trips, locale }: { trips: SavedTri
               <div className="multi-day-section-heading"><Plus size={18} /><div><strong>{text.saved}</strong><small>{text.savedBody}</small></div></div>
               <div className="multi-day-trip-pool">
                 {unassigned.map((trip) => {
-                  const experience = allExperiences.find((item) => item.id === trip.trip.experienceId);
+                  const experience = publicAllExperiences.find((item) => item.id === trip.trip.experienceId);
                   return <article key={trip.id}><div><span>{experience?.region ?? "Alps"}</span><strong>{trip.name}</strong><small>{experience?.promise ?? "GemGo"}</small></div><select aria-label={`${text.add} ${trip.name}`} defaultValue="" onChange={(event) => assign(trip.id, Number(event.target.value))}><option value="" disabled>{text.add}</option>{Array.from({ length: plan.days }, (_, index) => index + 1).map((day) => <option key={day} value={day}>{day}</option>)}</select></article>;
                 })}
               </div>
@@ -196,7 +196,7 @@ export default function MultiDayTripPlanner({ trips, locale }: { trips: SavedTri
           <div className="multi-day-timeline">
             {Array.from({ length: plan.days }, (_, index) => index + 1).map((day) => {
               const dayTrips = assignedByDay.get(day) ?? [];
-              return <article className="multi-day-column" key={day}><header><span>{day}</span><strong>{dateForDay(plan.startDate, day)}</strong></header><div className="multi-day-items">{dayTrips.length === 0 ? <p>{text.flexible}</p> : dayTrips.map((trip) => { const experience = allExperiences.find((item) => item.id === trip.trip.experienceId); return <div className="multi-day-item" key={trip.id}><div><strong>{trip.name}</strong><span>{experience?.region ?? "Alps"}</span></div><button type="button" aria-label={`${text.note}: ${trip.name}`} onClick={() => assign(trip.id, null)}><Trash2 size={15} /></button></div>; })}</div><label><span>{text.note}</span><textarea rows={2} maxLength={240} value={plan.notes[day] ?? ""} onChange={(event) => savePlan({ ...plan, notes: { ...plan.notes, [day]: event.target.value } })} placeholder={text.notePlaceholder} /></label></article>;
+              return <article className="multi-day-column" key={day}><header><span>{day}</span><strong>{dateForDay(plan.startDate, day)}</strong></header><div className="multi-day-items">{dayTrips.length === 0 ? <p>{text.flexible}</p> : dayTrips.map((trip) => { const experience = publicAllExperiences.find((item) => item.id === trip.trip.experienceId); return <div className="multi-day-item" key={trip.id}><div><strong>{trip.name}</strong><span>{experience?.region ?? "Alps"}</span></div><button type="button" aria-label={`${text.note}: ${trip.name}`} onClick={() => assign(trip.id, null)}><Trash2 size={15} /></button></div>; })}</div><label><span>{text.note}</span><textarea rows={2} maxLength={240} value={plan.notes[day] ?? ""} onChange={(event) => savePlan({ ...plan, notes: { ...plan.notes, [day]: event.target.value } })} placeholder={text.notePlaceholder} /></label></article>;
             })}
           </div>
           <section className="multi-day-route-card"><div className="multi-day-section-heading"><Route size={18} /><div><strong>{text.route}</strong><small>{text.routeBody}</small></div></div>{routeExperiences.length > 1 ? <ExperienceMap locale={locale} experiences={routeExperiences} routeStops={routeExperiences} routeModes={routeModes} showLegend={false} /> : <p>{text.empty}</p>}</section>
