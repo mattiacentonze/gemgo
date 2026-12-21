@@ -568,6 +568,9 @@ test("CrowdAssessment strictly separates observed counts, subjective questionnai
 
 test("Valle d'Aosta hero WebP assets exist on disk and public UI copy has no stale multi-region leakage", async () => {
   const requiredAssets = [
+    "public/assets/aymavilles-castle-main.webp",
+    "public/assets/aymavilles-castle-view.webp",
+    "public/assets/aymavilles-castle-panorama.webp",
     "public/assets/fenis-castle-panorama.webp",
     "public/assets/fenis-castle-main.webp",
     "public/assets/fenis-castle-winter.webp",
