@@ -60,6 +60,29 @@ const localDestinationMedia: Record<string, Media[]> = {
       title: "Real aerial photograph of Hohes Schloss Füssen from the southwest",
     },
   ],
+  "Aymavilles Castle": [
+    {
+      url: "/assets/aymavilles-castle-main.webp",
+      source: "https://commons.wikimedia.org/wiki/File:CastelloDiAymavillesJuly312023_01.jpg",
+      author: "Hagai Agmon-Snir",
+      license: "CC BY-SA 4.0 · resized and converted to WebP",
+      title: "Aerial view of Aymavilles Castle and its four corner towers",
+    },
+    {
+      url: "/assets/aymavilles-castle-view.webp",
+      source: "https://commons.wikimedia.org/wiki/File:CastelloDiAymavillesJuly312023_03.jpg",
+      author: "Hagai Agmon-Snir",
+      license: "CC BY-SA 4.0 · resized and converted to WebP",
+      title: "Aymavilles Castle framed by vineyards and Alpine peaks",
+    },
+    {
+      url: "/assets/aymavilles-castle-panorama.webp",
+      source: "https://commons.wikimedia.org/wiki/File:Castello_di_Aymavilles_4.jpg",
+      author: "Mikael Perfetti",
+      license: "CC BY-SA 4.0 · resized and converted to WebP",
+      title: "Aymavilles Castle façade and fountain after restoration",
+    },
+  ],
   "Fénis Castle": [
     {
       url: "/assets/fenis-castle-panorama.webp",

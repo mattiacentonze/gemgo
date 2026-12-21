@@ -41,7 +41,7 @@ test("renders the overtourism-first pan-Alpine product story", async () => {
   assert.match(html, /Alpine alternative/i);
   assert.match(html, /Find a better alternative/i);
   assert.match(html, /Fénis Castle/i);
-  assert.match(html, /Châtillon/i);
+  assert.match(html, /Aymavilles Castle/i);
   assert.match(html, /Valle d’Aosta/i);
   assert.doesNotMatch(html, /About 30 min away/i);
   assert.doesNotMatch(html, /Neuschwanstein Castle/i);

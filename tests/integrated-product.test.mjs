@@ -142,7 +142,7 @@ test("landing comparison cards use curated automatic galleries without manual co
   assert.match(gallery, /"Fénis Castle": \[/);
   assert.match(gallery, /Châtillon: \[/);
   assert.match(comparison, /Fénis Castle/);
-  assert.match(comparison, /Châtillon/);
+  assert.match(comparison, /Aymavilles Castle/);
   assert.doesNotMatch(comparison, /About 30 min away/);
   assert.match(gallery, /window\.setInterval/);
   assert.match(gallery, /prefers-reduced-motion: reduce/);
